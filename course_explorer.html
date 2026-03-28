@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Course Explorer - Ravindra IAS</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f26418",
+                        "background": "#F4F6F8",
+                        "surface": "#FFFFFF",
+                        "slate": "#14213D",
+                        "text": "#22223B",
+                        "muted": "#8D99AE",
+                        "accent": "#F6AE2D",
+                        "background-light": "#f8f6f5",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Epilogue", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "sm": "4px",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    boxShadow: {
+                        'hard': '6px 6px 0px #14213D',
+                        'hard-hover': '2px 2px 0px #14213D',
+                        'hard-sm': '4px 4px 0px #14213D',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+            background-color: theme('colors.background');
+            color: theme('colors.text');
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        .btn-brutalist {
+            box-shadow: 6px 6px 0px #14213D;
+            transition: all 0.15s ease;
+        }
+
+        .btn-brutalist:hover {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0px #14213D;
+        }
+
+        .card-brutalist {
+            box-shadow: 6px 6px 0px #14213D;
+            transition: all 0.2s ease;
+            border: 2px solid #14213D;
+        }
+
+        .card-brutalist:hover {
+            transform: translateY(-4px);
+            border-color: #f26418;
+            box-shadow: 6px 10px 0px #14213D;
+        }
+
+        /* Staggered fade in animation */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .delay-100 {
+            animation-delay: 100ms;
+        }
+
+        .delay-200 {
+            animation-delay: 200ms;
+        }
+
+        .delay-300 {
+            animation-delay: 300ms;
+        }
+
+        .delay-400 {
+            animation-delay: 400ms;
+        }
+
+        .delay-500 {
+            animation-delay: 500ms;
+        }
+
+        .delay-600 {
+            animation-delay: 600ms;
+        }
+
+        /* Checkbox styling */
+        .brutal-checkbox {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #14213D;
+            border-radius: 2px;
+            background-color: #fff;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .brutal-checkbox:checked {
+            background-color: #f26418;
+            border-color: #f26418;
+        }
+
+        .brutal-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1px;
+            width: 6px;
+            height: 12px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased">
+    <!-- Top Navigation (Shared Component) -->
+    <div
+        class="relative flex h-auto w-full flex-col bg-white group/design-root overflow-x-hidden border-b-2 border-slate">
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="px-8 lg:px-20 flex flex-1 justify-center py-4">
+                <div class="layout-content-container flex flex-col w-full flex-1">
+                    <header class="flex items-center justify-between whitespace-nowrap">
+                        <div class="flex items-center gap-4 text-slate">
+                            <div class="size-6 text-primary">
+                                <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                    <g clip-path="url(#clip0_6_330)">
+                                        <path clip-rule="evenodd"
+                                            d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z"
+                                            fill="currentColor" fill-rule="evenodd"></path>
+                                    </g>
+                                    <defs>
+                                        <clippath id="clip0_6_330">
+                                            <rect fill="white" height="48" width="48"></rect>
+                                        </clippath>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <h2 class="text-slate text-xl font-display font-bold leading-tight tracking-[-0.015em]">
+                                Ravindra IAS</h2>
+                        </div>
+                        <div class="flex flex-1 justify-end gap-8">
+                            <div class="hidden md:flex items-center gap-9">
+                                <a class="text-text hover:text-primary transition-colors text-sm font-display font-semibold uppercase tracking-wider"
+                                    href="index.html">Home</a>
+                                <a class="text-primary text-sm font-display font-bold uppercase tracking-wider border-b-2 border-primary pb-1"
+                                    href="course_explorer.html">Course Explorer</a>
+                                <a class="text-text hover:text-primary transition-colors text-sm font-display font-semibold uppercase tracking-wider"
+                                    href="study_resources.html">Study Resources</a>
+                                <a class="text-text hover:text-primary transition-colors text-sm font-display font-semibold uppercase tracking-wider"
+                                    href="free_counselling.html">Free Counselling</a>
+                            </div>
+                            <div class="flex gap-4">
+                                <button
+                                    class="hidden md:flex min-w-[84px] cursor-pointer items-center justify-center rounded-sm h-10 px-6 bg-surface text-slate border-2 border-slate text-sm font-display font-bold uppercase tracking-wider hover:bg-slate hover:text-surface transition-colors">
+                                    <span>Login</span>
+                                </button>
+                                <a
+                                    class="btn-brutalist flex min-w-[84px] cursor-pointer items-center justify-center rounded-sm h-10 px-6 bg-primary text-white border-2 border-slate text-sm font-display font-bold uppercase tracking-wider"
+                                    href="free_counselling.html">
+                                    <span>Enrol Now</span>
+                                </a>
+                            </div>
+                        </div>
+                    </header>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Alert Ribbon -->
+    <div class="w-full bg-accent py-2 px-4 border-b-2 border-slate flex justify-center items-center gap-2">
+        <span class="material-symbols-outlined text-slate text-lg" data-icon="campaign">campaign</span>
+        <p class="font-display font-bold text-slate text-sm uppercase tracking-wider">Batches starting next week - Fast
+            filling!</p>
+    </div>
+    <!-- Header Banner -->
+    <div class="w-full h-[200px] bg-slate flex flex-col justify-center items-center px-6 relative overflow-hidden">
+        <!-- Decorative abstract shapes -->
+        <div class="absolute -right-10 -top-10 opacity-10">
+            <span class="material-symbols-outlined text-[200px] text-white" data-icon="menu_book">menu_book</span>
+        </div>
+        <div class="absolute left-10 bottom-[-40px] opacity-10">
+            <span class="material-symbols-outlined text-[150px] text-white"
+                data-icon="workspace_premium">workspace_premium</span>
+        </div>
+        <div class="z-10 text-center">
+            <h1
+                class="text-primary text-4xl md:text-5xl lg:text-6xl font-display font-black leading-tight tracking-[-0.02em] uppercase drop-shadow-[4px_4px_0px_#000000]">
+                UPSC Programs 2024-25
+            </h1>
+            <p class="text-background mt-4 font-body text-lg max-w-2xl mx-auto opacity-90">
+                Discover structured guidance, authentic study materials, and direct expert mentorship to crack one of
+                the world's toughest exams.
+            </p>
+        </div>
+    </div>
+    <!-- Main Content Area -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-6 py-12 flex flex-col lg:flex-row gap-10">
+        <!-- Filter Sidebar -->
+        <aside class="w-full lg:w-[280px] shrink-0">
+            <div class="bg-surface border-2 border-slate rounded-sm p-6 sticky top-6 shadow-hard-sm">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b-2 border-slate">
+                    <h3 class="font-display font-bold text-xl text-slate uppercase">Filters</h3>
+                    <button
+                        class="text-sm font-body font-semibold text-muted hover:text-primary transition-colors flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm" data-icon="restart_alt">restart_alt</span>
+                        Reset
+                    </button>
+                </div>
+                <!-- Filter Group: Target Year -->
+                <div class="mb-8">
+                    <h4 class="font-display font-bold text-sm text-slate mb-4 uppercase tracking-wider">Target Year</h4>
+                    <div class="flex flex-col gap-3">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input checked="" class="brutal-checkbox" type="checkbox" />
+                            <span class="font-body text-text group-hover:text-primary transition-colors">2024</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input checked="" class="brutal-checkbox" type="checkbox" />
+                            <span class="font-body text-text group-hover:text-primary transition-colors">2025</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input class="brutal-checkbox" type="checkbox" />
+                            <span class="font-body text-text group-hover:text-primary transition-colors">2026</span>
+                        </label>
+                    </div>
+                </div>
+                <!-- Filter Group: Medium -->
+                <div class="mb-8">
+                    <h4 class="font-display font-bold text-sm text-slate mb-4 uppercase tracking-wider">Medium</h4>
+                    <div class="flex flex-col gap-3">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input checked="" class="brutal-checkbox" type="checkbox" />
+                            <span class="font-body text-text group-hover:text-primary transition-colors">English</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input class="brutal-checkbox" type="checkbox" />
+                            <span class="font-body text-text group-hover:text-primary transition-colors">Hindi</span>
+                        </label>
+                    </div>
+                </div>
+                <!-- Filter Group: Phase -->
+                <div class="mb-4">
+                    <h4 class="font-display font-bold text-sm text-slate mb-4 uppercase tracking-wider">Phase</h4>
+                    <div class="flex flex-col gap-3">
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input checked="" class="brutal-checkbox" type="checkbox" />
+                            <span class="font-body text-text group-hover:text-primary transition-colors">Prelims</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input checked="" class="brutal-checkbox" type="checkbox" />
+                            <span class="font-body text-text group-hover:text-primary transition-colors">Mains</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer group">
+                            <input class="brutal-checkbox" type="checkbox" />
+                            <span
+                                class="font-body text-text group-hover:text-primary transition-colors">Interview</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        <!-- Course Grid -->
+        <div class="flex-1">
+            <!-- Grid Header -->
+            <div class="flex justify-between items-end mb-8 border-b-2 border-slate pb-4">
+                <div>
+                    <h2 class="font-display font-bold text-2xl text-slate">Available Programs</h2>
+                    <p class="font-body text-muted text-sm mt-1">Showing 6 results based on your filters</p>
+                </div>
+                <!-- Sort Dropdown (Visual only) -->
+                <div class="hidden sm:flex items-center gap-2">
+                    <span class="font-body text-sm font-semibold text-text">Sort by:</span>
+                    <div class="relative">
+                        <select
+                            class="appearance-none bg-surface border-2 border-slate rounded-sm py-2 pl-4 pr-10 font-body text-sm font-semibold focus:outline-none focus:border-primary cursor-pointer shadow-[2px_2px_0px_#14213D]">
+                            <option>Recommended</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Starting Soonest</option>
+                        </select>
+                        <span
+                            class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate pointer-events-none"
+                            data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Cards Container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <article
+                    class="card-brutalist bg-surface rounded-sm flex flex-col h-full animate-fade-up delay-100 relative overflow-hidden">
+                    <div class="bg-slate p-5 pb-8 relative">
+                        <span
+                            class="inline-block bg-accent text-slate font-display font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-sm border border-slate shadow-[2px_2px_0px_#14213D] mb-4">Foundation</span>
+                        <h3 class="font-display font-bold text-xl text-white leading-tight mb-2">UPSC Foundation Batch
+                            2025 (English)</h3>
+                        <p class="font-body text-background text-sm opacity-80">Comprehensive coverage from scratch.</p>
+                        <!-- Decorative circle -->
+                        <div
+                            class="absolute -bottom-6 -right-6 w-24 h-24 rounded-full border-4 border-primary opacity-20">
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <ul class="space-y-3 mb-6 flex-1">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-0.5"
+                                    data-icon="check_circle" data-weight="fill">check_circle</span>
+                                <span class="font-body text-sm text-text">1000+ Hours Live Interactive Classes</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-0.5"
+                                    data-icon="check_circle" data-weight="fill">check_circle</span>
+                                <span class="font-body text-sm text-text">Daily Prelims &amp; Mains Answer
+                                    Writing</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-0.5"
+                                    data-icon="check_circle" data-weight="fill">check_circle</span>
+                                <span class="font-body text-sm text-text">1-on-1 Mentorship &amp; Doubt Clearing</span>
+                            </li>
+                        </ul>
+                        <div class="pt-4 border-t-2 border-dashed border-muted mb-6">
+                            <div class="flex items-end gap-3 mb-1">
+                                <span class="font-display font-black text-2xl text-slate">₹65,000</span>
+                                <span class="font-body text-muted line-through text-sm mb-1">₹85,000</span>
+                            </div>
+                            <p class="font-body text-accent text-xs font-bold uppercase tracking-wider">Valid till 30th
+                                Oct</p>
+                        </div>
+                        <button
+                            class="btn-brutalist w-full py-3 bg-primary text-white font-display font-bold uppercase tracking-wider border-2 border-slate rounded-sm flex justify-center items-center gap-2">
+                            Explore Details
+                            <span class="material-symbols-outlined text-sm"
+                                data-icon="arrow_forward">arrow_forward</span>
+                        </button>
+                    </div>
+                </article>
+                <!-- Card 2 -->
+                <article
+                    class="card-brutalist bg-surface rounded-sm flex flex-col h-full animate-fade-up delay-200 relative overflow-hidden">
+                    <div class="bg-slate p-5 pb-8 relative">
+                        <span
+                            class="inline-block bg-[#E63946] text-white font-display font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-sm border border-slate shadow-[2px_2px_0px_#14213D] mb-4">Crash
+                            Course</span>
+                        <h3 class="font-display font-bold text-xl text-white leading-tight mb-2">Mains Answer Writing
+                            Masterclass</h3>
+                        <p class="font-body text-background text-sm opacity-80">Intensive 60-day program.</p>
+                        <!-- Decorative circle -->
+                        <div
+                            class="absolute -bottom-6 -right-6 w-24 h-24 rounded-full border-4 border-[#E63946] opacity-20">
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <ul class="space-y-3 mb-6 flex-1">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-0.5"
+                                    data-icon="check_circle" data-weight="fill">check_circle</span>
+                                <span class="font-body text-sm text-text">50+ Thematic Tests</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-0.5"
+                                    data-icon="check_circle" data-weight="fill">check_circle</span>
+                                <span class="font-body text-sm text-text">Detailed Evaluation within 48 Hrs</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-0.5"
+                                    data-icon="check_circle" data-weight="fill">check_circle</span>
+                                <span class="font-body text-sm text-text">Live Discussion Classes by Toppers</span>
+                            </li>
+                        </ul>
+                        <div class="pt-4 border-t-2 border-dashed border-muted mb-6">
+                            <div class="flex items-end gap-3 mb-1">
+                                <span class="font-display font-black text-2xl text-slate">₹15,000</span>
+                                <span class="font-body text-muted line-through text-sm mb-1">₹25,000</span>
+                            </div>
+                        </div>
+                        <button
+                            class="btn-brutalist w-full py-3 bg-surface text-slate font-display font-bold uppercase tracking-wider border-2 border-slate rounded-sm flex justify-center items-center gap-2 hover:bg-slate hover:text-white transition-colors">
+                            Explore Details
+                            <span class="material-symbols-outlined text-sm"
+                                data-icon="arrow_forward">arrow_forward</span>
+                        </button>
+                    </div>
+                </article>
+                <!-- Card 3 -->
+                <article
+                    class="card-brutalist bg-surface rounded-sm flex flex-col h-full animate-fade-up delay-300 relative overflow-hidden">
+                    <div class="bg-slate p-5 pb-8 relative">
+                        <span
+                            class="inline-block bg-surface text-slate font-display font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-sm border border-slate shadow-[2px_2px_0px_#14213D] mb-4">Test
+                            Series</span>
+                        <h3 class="font-display font-bold text-xl text-white leading-tight mb-2">Prelims 2024 Ultimate
+                            Mock Series</h3>
+                        <p class="font-body text-background text-sm opacity-80">Simulate the real exam experience.</p>
+                        <!-- Decorative circle -->
+                        <div
+                            class="absolute -bottom-6 -right-6 w-24 h-24 rounded-full border-4 border-white opacity-20">
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <ul class="space-y-3 mb-6 flex-1">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-0.5"
+                                    data-icon="check_circle" data-weight="fill">check_circle</span>
+                                <span class="font-body text-sm text-text">35 Full Length Mock Tests</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-0.5"
+                                    data-icon="check_circle" data-weight="fill">check_circle</span>
+                                <span class="font-body text-sm text-text">All India Ranking &amp; Analytics</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-0.5"
+                                    data-icon="check_circle" data-weight="fill">check_circle</span>
+                                <span class="font-body text-sm text-text">Video Explanations &amp; PDF Notes</span>
+                            </li>
+                        </ul>
+                        <div class="pt-4 border-t-2 border-dashed border-muted mb-6">
+                            <div class="flex items-end gap-3 mb-1">
+                                <span class="font-display font-black text-2xl text-slate">₹4,999</span>
+                                <span class="font-body text-muted line-through text-sm mb-1">₹8,999</span>
+                            </div>
+                        </div>
+                        <button
+                            class="btn-brutalist w-full py-3 bg-surface text-slate font-display font-bold uppercase tracking-wider border-2 border-slate rounded-sm flex justify-center items-center gap-2 hover:bg-slate hover:text-white transition-colors">
+                            Explore Details
+                            <span class="material-symbols-outlined text-sm"
+                                data-icon="arrow_forward">arrow_forward</span>
+                        </button>
+                    </div>
+                </article>
+                <!-- Card 4 -->
+                <article
+                    class="card-brutalist bg-surface rounded-sm flex flex-col h-full animate-fade-up delay-400 relative overflow-hidden">
+                    <div class="bg-slate p-5 pb-8 relative">
+                        <span
+                            class="inline-block bg-accent text-slate font-display font-bold text-xs uppercase tracking-wider px-3 py-1 rounded-sm border border-slate shadow-[2px_2px_0px_#14213D] mb-4">Foundation</span>
+                        <h3 class="font-display font-bold text-xl text-white leading-tight mb-2">UPSC Foundation Batch
+                            2025 (Hindi)</h3>
+                        <p class="font-body text-background text-sm opacity-80">हिंदी माध्यम के छात्रों के लिए विशेष।
+                        </p>
+                        <!-- Decorative circle -->
+                        <div
+                            class="absolute -bottom-6 -right-6 w-24 h-24 rounded-full border-4 border-primary opacity-20">
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <ul class="space-y-3 mb-6 flex-1">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-0.5"
+                                    data-icon="check_circle" data-weight="fill">check_circle</span>
+                                <span class="font-body text-sm text-text">1000+ Hours Live Interactive Classes</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-0.5"
+                                    data-icon="check_circle" data-weight="fill">check_circle</span>
+                                <span class="font-body text-sm text-text">Daily Prelims &amp; Mains Answer
+                                    Writing</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary text-[20px] mt-0.5"
+                                    data-icon="check_circle" data-weight="fill">check_circle</span>
+                                <span class="font-body text-sm text-text">1-on-1 Mentorship &amp; Doubt Clearing</span>
+                            </li>
+                        </ul>
+                        <div class="pt-4 border-t-2 border-dashed border-muted mb-6">
+                            <div class="flex items-end gap-3 mb-1">
+                                <span class="font-display font-black text-2xl text-slate">₹55,000</span>
+                                <span class="font-body text-muted line-through text-sm mb-1">₹75,000</span>
+                            </div>
+                        </div>
+                        <button
+                            class="btn-brutalist w-full py-3 bg-surface text-slate font-display font-bold uppercase tracking-wider border-2 border-slate rounded-sm flex justify-center items-center gap-2 hover:bg-slate hover:text-white transition-colors">
+                            Explore Details
+                            <span class="material-symbols-outlined text-sm"
+                                data-icon="arrow_forward">arrow_forward</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+            <!-- Pagination -->
+            <div class="mt-12 flex justify-center items-center gap-2">
+                <button
+                    class="w-10 h-10 flex items-center justify-center border-2 border-slate bg-surface text-slate rounded-sm hover:bg-slate hover:text-white transition-colors shadow-[2px_2px_0px_#14213D] disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span class="material-symbols-outlined text-sm"
+                        data-icon="arrow_back_ios_new">arrow_back_ios_new</span>
+                </button>
+                <button
+                    class="w-10 h-10 flex items-center justify-center border-2 border-slate bg-primary text-white rounded-sm font-display font-bold shadow-[2px_2px_0px_#14213D]">
+                    1
+                </button>
+                <button
+                    class="w-10 h-10 flex items-center justify-center border-2 border-slate bg-surface text-slate rounded-sm font-display font-bold hover:bg-slate hover:text-white transition-colors shadow-[2px_2px_0px_#14213D]">
+                    2
+                </button>
+                <button
+                    class="w-10 h-10 flex items-center justify-center border-2 border-slate bg-surface text-slate rounded-sm hover:bg-slate hover:text-white transition-colors shadow-[2px_2px_0px_#14213D]">
+                    <span class="material-symbols-outlined text-sm"
+                        data-icon="arrow_forward_ios">arrow_forward_ios</span>
+                </button>
+            </div>
+            <!-- Example of Empty State (Hidden by default, shown here for completeness based on PRD) -->
+            <!--
+            <div class="bg-surface border-2 border-slate border-dashed rounded-sm p-12 text-center flex flex-col items-center mt-8">
+                <span class="material-symbols-outlined text-[64px] text-muted mb-4" data-icon="search_off">search_off</span>
+                <h3 class="font-display font-bold text-2xl text-slate mb-2">No batches found</h3>
+                <p class="font-body text-muted mb-6 max-w-md">We couldn't find any batches matching your selected filters. Try adjusting your search criteria.</p>
+                <button class="btn-brutalist py-3 px-6 bg-primary text-white font-display font-bold uppercase tracking-wider border-2 border-slate rounded-sm">
+                    Reset All Filters
+                </button>
+            </div>
+            -->
+        </div>
+    </main>
+    <!-- Floating Action Button (Free Counselling) -->
+    <a
+        class="fixed bottom-8 right-8 z-50 btn-brutalist bg-primary text-white border-2 border-slate rounded-full w-16 h-16 flex items-center justify-center lg:w-auto lg:h-auto lg:px-6 lg:py-4 lg:rounded-sm group"
+        href="free_counselling.html">
+        <span class="material-symbols-outlined text-[28px] lg:mr-2" data-icon="headset_mic">headset_mic</span>
+        <span class="hidden lg:block font-display font-bold uppercase tracking-wider">Free Counselling</span>
+        <!-- Tooltip for mobile -->
+        <span
+            class="lg:hidden absolute -top-10 right-0 bg-slate text-white text-xs font-display font-bold px-3 py-1 rounded-sm whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border border-slate shadow-[2px_2px_0px_#000]">Free
+            Counselling</span>
+    </a>
+</body>
+
+</html>

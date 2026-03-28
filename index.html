@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Ravindra IAS - Crack UPSC with Expert Guidance</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#F26419",
+                        "background-light": "#F4F6F8",
+                        "background-dark": "#14213D", // Slate Dark
+                        "surface": "#FFFFFF",
+                        "slate": "#14213D",
+                        "text-main": "#22223B",
+                        "muted": "#8D99AE",
+                        "accent": "#F6AE2D",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Epilogue", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "4px",
+                        "lg": "4px",
+                        "xl": "4px",
+                        "full": "9999px",
+                    },
+                    boxShadow: {
+                        'hard': '6px 6px 0px #14213D',
+                        'hard-hover': '4px 4px 0px #14213D',
+                        'hard-light': '6px 6px 0px #F4F6F8',
+                    },
+                    borderWidth: {
+                        '2': '2px',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom Styles for Brutalist aesthetic */
+        .brutal-btn {
+            box-shadow: 6px 6px 0px #14213D;
+            transition: all 0.2s ease;
+        }
+
+        .brutal-btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0px #14213D;
+        }
+
+        .brutal-card {
+            box-shadow: 6px 6px 0px #14213D;
+            transition: all 0.3s ease;
+        }
+
+        .brutal-card:hover {
+            transform: translateY(-8px);
+            border-color: #F26419;
+        }
+
+        .brutal-fab {
+            box-shadow: 6px 6px 0px #14213D;
+            transition: all 0.2s ease;
+        }
+
+        .brutal-fab:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0px #14213D;
+        }
+
+        .text-shadow-hard {
+            text-shadow: 2px 2px 0px #14213D;
+        }
+
+        /* Hide scrollbar for carousel */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light text-text-main font-body antialiased min-h-screen relative selection:bg-primary selection:text-white">
+    <!-- Shared TopNavBar Component -->
+    <div class="relative flex h-auto w-full flex-col bg-surface group/design-root overflow-x-hidden font-display">
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="px-40 flex flex-1 justify-center py-0">
+                <div class="layout-content-container flex flex-col w-full max-w-[1280px] flex-1">
+                    <header
+                        class="flex items-center justify-between whitespace-nowrap border-b-2 border-solid border-slate px-10 py-4 h-[80px] bg-surface z-50 sticky top-0">
+                        <div class="flex items-center gap-4 text-slate">
+                            <div class="size-6 text-primary">
+                                <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                    <g clip-path="url(#clip0_6_330)">
+                                        <path clip-rule="evenodd"
+                                            d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z"
+                                            fill="currentColor" fill-rule="evenodd"></path>
+                                    </g>
+                                    <defs>
+                                        <clippath id="clip0_6_330">
+                                            <rect fill="white" height="48" width="48"></rect>
+                                        </clippath>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <h2 class="text-slate text-xl font-extrabold leading-tight tracking-[-0.015em] uppercase">
+                                Ravindra IAS</h2>
+                        </div>
+                        <div class="flex flex-1 justify-end gap-8">
+                            <div class="flex items-center gap-9 hidden md:flex">
+                                <a class="text-text-main hover:text-primary text-base font-bold leading-normal transition-colors"
+                                    href="index.html">Home</a>
+                                <a class="text-text-main hover:text-primary text-base font-bold leading-normal transition-colors"
+                                    href="course_explorer.html">Courses</a>
+                                <a class="text-text-main hover:text-primary text-base font-bold leading-normal transition-colors"
+                                    href="study_resources.html">Resources</a>
+                                <a class="text-text-main hover:text-primary text-base font-bold leading-normal transition-colors"
+                                    href="course_detail.html">Toppers</a>
+                            </div>
+                            <div class="flex gap-4">
+                                <a
+                                    class="brutal-btn flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded h-12 px-6 bg-primary text-white text-base font-bold leading-normal uppercase tracking-wide border-2 border-slate"
+                                    href="free_counselling.html">
+                                    <span class="truncate">Enrol Now</span>
+                                </a>
+                                <button
+                                    class="brutal-btn flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded h-12 px-6 bg-surface text-slate text-base font-bold leading-normal uppercase tracking-wide border-2 border-slate">
+                                    <span class="truncate">Login</span>
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hero Section -->
+    <section class="bg-background-dark text-white pt-20 pb-32 relative border-b-2 border-slate">
+        <div class="max-w-[1280px] mx-auto px-10 flex flex-col lg:flex-row items-center gap-12">
+            <!-- Left: Typography & CTA -->
+            <div class="flex-1 flex flex-col gap-8 z-10">
+                <h1 class="font-display text-5xl lg:text-[64px] font-extrabold leading-[1.1] tracking-[-0.01em]">
+                    CRACK UPSC WITH <br />
+                    <span class="text-primary inline-block mt-2">EXPERT GUIDANCE.</span>
+                </h1>
+                <p class="font-body text-lg text-background-light max-w-xl leading-[1.5]">
+                    High-octane structured guidance, authentic study materials, and direct expert mentorship to conquer
+                    one of the world's toughest exams.
+                </p>
+                <div class="flex flex-wrap gap-4 mt-4">
+                    <a
+                        class="brutal-btn flex cursor-pointer items-center justify-center rounded h-14 px-8 bg-primary text-white text-base font-bold uppercase tracking-wide border-2 border-slate font-display"
+                        href="course_explorer.html">
+                        Start Preparation
+                    </a>
+                    <a
+                        class="brutal-btn flex cursor-pointer items-center justify-center rounded h-14 px-8 bg-surface text-slate text-base font-bold uppercase tracking-wide border-2 border-slate font-display"
+                        href="course_explorer.html">
+                        Explore Batches
+                    </a>
+                </div>
+                <div class="flex items-center gap-4 mt-8 pt-8 border-t border-slate/30">
+                    <div class="flex -space-x-3">
+                        <img alt="portrait of a focused indian student smiling confidently against a neutral background"
+                            class="w-10 h-10 rounded-full border-2 border-background-dark object-cover"
+                            data-alt="portrait of a focused indian student smiling confidently against a neutral background"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuoDgqGrM94QiLu_XObizlMczvUUXOZvJwvHPZVAsxXAHOtVcWpYab5_hAPb1jSG7izmN1X7ifMcotKeNqygjlIhaULY6_5q2ZAEk-JkozYwKIRJYQTnmud9exTDMcpoWS5psn__NDijSNuGnv2vRyPcpHMExHGz4he6iit1nWQL1g4TFXR9fZTJTSI3yv40MopBBSRBVkTWPuDrl-ETxVGQ6fBMcKpg7SrCMnRllHUeNiQoRclBNLl98KJ5vlUwDaxvwwxKIbscg" />
+                        <img alt="portrait of a young indian professional man looking determined"
+                            class="w-10 h-10 rounded-full border-2 border-background-dark object-cover"
+                            data-alt="portrait of a young indian professional man looking determined"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBxmmRv1DOXGn5Doli3z8yt3yMAXlZVzGo6F13uJbsPFnbXe2uiSdOjEfSNs7-YE0Be_Q3l1m3NihAs3rVsNGk1wPpZjZqP7Wx_QkY_-Ni7F5989SGVmy5JBbEvYOrZYBPYjnd9GQlt9dYsOhfwijz6q34ZzpQVHiElzA5CJST8KrVpo-Xv5U5epVkNjKkYruIpbokTBHufy7bylm3kstw9pD6iZUeJ4XO4sdXcg5jjQ3lEzprZs8iIVn513nifD4PP65L08fFq18" />
+                        <img alt="portrait of a confident female student with glasses"
+                            class="w-10 h-10 rounded-full border-2 border-background-dark object-cover"
+                            data-alt="portrait of a confident female student with glasses"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuClGd3XNywgQgublo6R7DYqSOjdRBsIN14BI6q5qKUG6XXSPwHge4CaJ9b6bnsv70vIY7xJ1vRHH5sUWc-DIAw3Iyo0OeZUza1RqaUqBWawwI4vV6VsOGtojKM9bJL3fkobvRCMJVnpUSQlzrOo58O_W_dfaCmg1XcnRDmjbjw2HhNBeSrUaipuwV0Bn4YwtJxnk14rz-GiF9V4mSiu8Ld1sqGtpnLm59P7ztJa0gANR-I8KhNevnUmF-dmRS81lxsOOFNPf17Xq0w" />
+                    </div>
+                    <div class="text-sm font-body text-background-light">
+                        <span class="font-bold text-accent">10,000+</span> Aspirants Mentored
+                    </div>
+                </div>
+            </div>
+            <!-- Right: 3D Illustration -->
+            <div class="flex-1 relative w-full aspect-square max-w-[500px] lg:max-w-none">
+                <!-- Decorative background blob/shape -->
+                <div class="absolute inset-0 bg-primary/20 rounded-full blur-3xl animate-pulse"></div>
+                <img alt="dynamic 3d illustration of books, a glowing target, and graduation cap in vibrant orange and navy colors"
+                    class="relative z-10 w-full h-full object-contain drop-shadow-2xl"
+                    data-alt="dynamic 3d illustration of books, a glowing target, and graduation cap in vibrant orange and navy colors"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0RzQPubIE2XsWUQ27g4IYGqEWx5BnWjl_092iF0cUBYjMrIURlqk9VjMqJYx6ncMvAN9tAfYcLnAuapD-OSbh9PbwGNegqJYAwTVbBWf0Oqq53uEo1aoNocrlhI0j8qMZjQqPMDbM7rD8ye5DWrLWscZcoArNHvLFYDgddlpA9mfzZS7XHWAmPW7Gg_2Z7IyVDshsT32CISI1aMVxt3YeQ2HVp4PQBfMlCqEG3JO6gUfE42t3NGtAhX2bQvNSeU4NCGEGNg6mwug" />
+            </div>
+        </div>
+        <!-- Floating Quick-Stats Banner -->
+        <div class="absolute -bottom-16 left-1/2 -translate-x-1/2 w-full max-w-[1000px] px-10 z-20">
+            <div
+                class="bg-surface border-2 border-slate rounded p-8 flex flex-col md:flex-row justify-between items-center gap-8 brutal-card shadow-hard">
+                <div
+                    class="text-center w-full md:w-1/3 border-b-2 md:border-b-0 md:border-r-2 border-slate pb-4 md:pb-0 md:pr-4">
+                    <p class="font-display text-4xl font-extrabold text-primary mb-1">500+</p>
+                    <p class="font-body text-sm font-semibold text-text-main uppercase tracking-widest">Selections</p>
+                </div>
+                <div
+                    class="text-center w-full md:w-1/3 border-b-2 md:border-b-0 md:border-r-2 border-slate pb-4 md:pb-0 md:pr-4">
+                    <p class="font-display text-4xl font-extrabold text-slate mb-1">50k+</p>
+                    <p class="font-body text-sm font-semibold text-text-main uppercase tracking-widest">Active Learners
+                    </p>
+                </div>
+                <div class="text-center w-full md:w-1/3">
+                    <p class="font-display text-4xl font-extrabold text-accent mb-1">12+</p>
+                    <p class="font-body text-sm font-semibold text-text-main uppercase tracking-widest">Years of Trust
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Spacer for floating banner -->
+    <div class="h-24 bg-background-light"></div>
+    <!-- Toppers Carousel Section -->
+    <section class="py-20 bg-background-light px-10 overflow-hidden">
+        <div class="max-w-[1280px] mx-auto">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-display text-4xl font-extrabold text-slate tracking-tight uppercase mb-2">Our Top
+                        Rankers</h2>
+                    <p class="font-body text-lg text-text-main">Consistent results year after year.</p>
+                </div>
+                <div class="hidden md:flex gap-4">
+                    <button
+                        class="brutal-btn w-12 h-12 bg-surface border-2 border-slate rounded flex items-center justify-center text-slate hover:text-primary">
+                        <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                    </button>
+                    <button
+                        class="brutal-btn w-12 h-12 bg-primary border-2 border-slate rounded flex items-center justify-center text-white">
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Carousel Track -->
+            <div class="flex gap-8 overflow-x-auto hide-scrollbar pb-8 pt-4 -mx-4 px-4 snap-x">
+                <!-- Topper Card 1 -->
+                <div
+                    class="min-w-[280px] w-[280px] bg-surface border-2 border-slate rounded brutal-card flex flex-col shrink-0 snap-center relative">
+                    <!-- Rank Badge -->
+                    <div
+                        class="absolute -top-4 -right-4 w-16 h-16 bg-accent border-2 border-slate rounded-full flex items-center justify-center z-10 shadow-hard transform rotate-12">
+                        <div class="text-center leading-none">
+                            <span class="block font-display text-xs font-bold text-slate uppercase">AIR</span>
+                            <span class="block font-display text-xl font-black text-slate">01</span>
+                        </div>
+                    </div>
+                    <div class="h-[200px] w-full border-b-2 border-slate overflow-hidden bg-slate">
+                        <img alt="professional portrait of a successful indian female candidate smiling warmly"
+                            class="w-full h-full object-cover object-top"
+                            data-alt="professional portrait of a successful indian female candidate smiling warmly"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDy89HicAKoXmKDtXesT03dRuChMFoBarhVhAtz8v_M1mtEV0B5UQV8pMU8RIs2iF_ijau285z5KKUXOMbnnHqkyZ8durO_ooecbrTmdrwRwUo4gbaJ5qgZwhv2xSkang1kh1SrLhSlnv96wVAOY2ToSDuw135utvEdMA3jpoVt7knm3COv36ZmaHJ9ur3LYZQ5YAvY25mekOsmiE1RzLGqNSUaIHNG2p65RhGjfiUUo1FjdijA-O7dJQnShnTjbU8XGMg0TdBsGY" />
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-slate mb-1">Priya Sharma</h3>
+                            <p class="font-body text-sm font-semibold text-primary uppercase tracking-wider mb-4">UPSC
+                                CSE 2023</p>
+                            <p class="font-body text-sm text-text-main italic line-clamp-3">"The structured approach and
+                                daily answer writing practice at Ravindra IAS were the game changers for my Mains
+                                preparation."</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Topper Card 2 -->
+                <div
+                    class="min-w-[280px] w-[280px] bg-surface border-2 border-slate rounded brutal-card flex flex-col shrink-0 snap-center relative">
+                    <div
+                        class="absolute -top-4 -right-4 w-16 h-16 bg-accent border-2 border-slate rounded-full flex items-center justify-center z-10 shadow-hard transform -rotate-6">
+                        <div class="text-center leading-none">
+                            <span class="block font-display text-xs font-bold text-slate uppercase">AIR</span>
+                            <span class="block font-display text-xl font-black text-slate">05</span>
+                        </div>
+                    </div>
+                    <div class="h-[200px] w-full border-b-2 border-slate overflow-hidden bg-slate">
+                        <img alt="professional portrait of a confident indian male candidate in a suit"
+                            class="w-full h-full object-cover object-top"
+                            data-alt="professional portrait of a confident indian male candidate in a suit"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm6Ut4tXfbMQhGCLJLjmKo7cLeIyYlXuw8z8vVh1tNfwvKwZ9cCaLBCy-manUOYu7avxDJFS_Y6dFQFhvBMRFxH64R3noRXzdrhRLJ4QjzCaBpfNSWalOQY_cisjWXh6YG71JL0g_JcjiTGlMIsmWwFUGZQwPHJXosbgjfYQo7aMhglNXDY_r06fbK1eVqoLNepjjJhSrhHPR7D2LPVu6iTrh5y0yX0MQg9b9XOiKWloOei9ROHw2a-8zRXWkFHY2DAeJ8XqwefYA" />
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-slate mb-1">Rahul Verma</h3>
+                            <p class="font-body text-sm font-semibold text-primary uppercase tracking-wider mb-4">UPSC
+                                CSE 2023</p>
+                            <p class="font-body text-sm text-text-main italic line-clamp-3">"The interview guidance
+                                program gave me the confidence to face the board. The mock panels were spot on."</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Topper Card 3 -->
+                <div
+                    class="min-w-[280px] w-[280px] bg-surface border-2 border-slate rounded brutal-card flex flex-col shrink-0 snap-center relative">
+                    <div
+                        class="absolute -top-4 -right-4 w-16 h-16 bg-accent border-2 border-slate rounded-full flex items-center justify-center z-10 shadow-hard transform rotate-6">
+                        <div class="text-center leading-none">
+                            <span class="block font-display text-xs font-bold text-slate uppercase">AIR</span>
+                            <span class="block font-display text-xl font-black text-slate">12</span>
+                        </div>
+                    </div>
+                    <div class="h-[200px] w-full border-b-2 border-slate overflow-hidden bg-slate">
+                        <img alt="portrait of a focused female candidate looking forward with determination"
+                            class="w-full h-full object-cover object-top"
+                            data-alt="portrait of a focused female candidate looking forward with determination"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrD7Ix2ve7xaviVLf62p7fj8IXfO5JFjUYZAX5MQjmMkN6Wbsfohn9yfmSpRvvZettFwPL5_exjc3XvUxzuz2CmVjmR93MmNqqNypS5ZhoOkBUyzwcB9wmh3CaDCJkkTP2y1pkzVUL6IB4e4hzB-tKuSlTy7Uw5P7yGuRc4_BprSGUnAePy4B1XwwDkmYYjOTFhDr612z70leKh6ng1qDEUUcLU-V4a_mAhwhDzszbZ7HLRjQ9cHyqsQMIeDlOy8Skw5JlxdW2Cn8" />
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-slate mb-1">Sneha Gupta</h3>
+                            <p class="font-body text-sm font-semibold text-primary uppercase tracking-wider mb-4">UPSC
+                                CSE 2023</p>
+                            <p class="font-body text-sm text-text-main italic line-clamp-3">"The current affairs
+                                magazine and daily quizzes kept my prelims preparation on track. Highly recommended."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Topper Card 4 -->
+                <div
+                    class="min-w-[280px] w-[280px] bg-surface border-2 border-slate rounded brutal-card flex flex-col shrink-0 snap-center relative">
+                    <div
+                        class="absolute -top-4 -right-4 w-16 h-16 bg-accent border-2 border-slate rounded-full flex items-center justify-center z-10 shadow-hard transform -rotate-12">
+                        <div class="text-center leading-none">
+                            <span class="block font-display text-xs font-bold text-slate uppercase">AIR</span>
+                            <span class="block font-display text-xl font-black text-slate">24</span>
+                        </div>
+                    </div>
+                    <div class="h-[200px] w-full border-b-2 border-slate overflow-hidden bg-slate">
+                        <img alt="portrait of a serious male candidate in formal attire"
+                            class="w-full h-full object-cover object-top"
+                            data-alt="portrait of a serious male candidate in formal attire"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfdR6AAv035QMbEbB-UY5bYvqAizmYUsmvub0_L6DQzxfbVDSf939hnALZi4QKwtg2CSb7MpvzJqdKzGz10K0LYVAp7BXm6wLie9a5e2TNx7B_3H_AKLpLmQ75L0UIzktuUG79xObCClPbMxMAL6SDUywtsDeO4vLOKSvfYzXz1DyYdXErS9GImKgqfvddPNME55G0cyqSrxlb28WBKnR9RDkvnzfsajfMwqUFAqpkGp7kohg1x1mUcPuo9WIWH9rGOCrHNCIi-aI" />
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-slate mb-1">Vikram Singh</h3>
+                            <p class="font-body text-sm font-semibold text-primary uppercase tracking-wider mb-4">UPSC
+                                CSE 2022</p>
+                            <p class="font-body text-sm text-text-main italic line-clamp-3">"Personalized mentorship
+                                ensured I didn't make the same mistakes twice. The faculty is incredibly supportive."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Features Grid Section -->
+    <section class="py-24 bg-slate text-surface border-t-2 border-b-2 border-slate relative overflow-hidden">
+        <!-- Background Pattern (Decorative) -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none"
+            style="background-image: radial-gradient(#F6AE2D 2px, transparent 2px); background-size: 30px 30px;"></div>
+        <div class="max-w-[1280px] mx-auto px-10 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-display text-4xl font-extrabold text-surface tracking-tight uppercase mb-4">The Ravindra
+                    Advantage</h2>
+                <p class="font-body text-lg text-background-light/80">Why thousands of aspirants trust us with their
+                    UPSC journey.</p>
+            </div>
+            <!-- 3x2 Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature Card 1 -->
+                <div class="group bg-surface text-slate border-2 border-slate p-8 rounded brutal-card">
+                    <div
+                        class="w-14 h-14 bg-primary border-2 border-slate rounded mb-6 flex items-center justify-center text-white transform group-hover:-translate-y-2 transition-transform shadow-hard">
+                        <span class="material-symbols-outlined text-3xl" data-icon="school"
+                            data-weight="fill">school</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3 uppercase">Expert Faculty</h3>
+                    <p class="font-body text-text-main group-hover:text-primary transition-colors">Learn from seasoned
+                        educators and former civil servants who understand the pulse of the exam.</p>
+                </div>
+                <!-- Feature Card 2 -->
+                <div class="group bg-surface text-slate border-2 border-slate p-8 rounded brutal-card">
+                    <div
+                        class="w-14 h-14 bg-accent border-2 border-slate rounded mb-6 flex items-center justify-center text-slate transform group-hover:-translate-y-2 transition-transform shadow-hard">
+                        <span class="material-symbols-outlined text-3xl" data-icon="edit_document"
+                            data-weight="fill">edit_document</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3 uppercase">Rigorous Mocks</h3>
+                    <p class="font-body text-text-main group-hover:text-primary transition-colors">Strictly timed,
+                        UPSC-standard test series for Prelims and Mains with detailed evaluation.</p>
+                </div>
+                <!-- Feature Card 3 -->
+                <div class="group bg-surface text-slate border-2 border-slate p-8 rounded brutal-card">
+                    <div
+                        class="w-14 h-14 bg-primary border-2 border-slate rounded mb-6 flex items-center justify-center text-white transform group-hover:-translate-y-2 transition-transform shadow-hard">
+                        <span class="material-symbols-outlined text-3xl" data-icon="newspaper"
+                            data-weight="fill">newspaper</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3 uppercase">Daily Updates</h3>
+                    <p class="font-body text-text-main group-hover:text-primary transition-colors">Curated daily current
+                        affairs, editorial analysis, and crisp NCERT summaries to save your time.</p>
+                </div>
+                <!-- Feature Card 4 -->
+                <div class="group bg-surface text-slate border-2 border-slate p-8 rounded brutal-card">
+                    <div
+                        class="w-14 h-14 bg-accent border-2 border-slate rounded mb-6 flex items-center justify-center text-slate transform group-hover:-translate-y-2 transition-transform shadow-hard">
+                        <span class="material-symbols-outlined text-3xl" data-icon="group"
+                            data-weight="fill">group</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3 uppercase">1-on-1 Mentorship</h3>
+                    <p class="font-body text-text-main group-hover:text-primary transition-colors">Dedicated mentors to
+                        track your progress, clear doubts, and refine your strategy continuously.</p>
+                </div>
+                <!-- Feature Card 5 -->
+                <div class="group bg-surface text-slate border-2 border-slate p-8 rounded brutal-card">
+                    <div
+                        class="w-14 h-14 bg-primary border-2 border-slate rounded mb-6 flex items-center justify-center text-white transform group-hover:-translate-y-2 transition-transform shadow-hard">
+                        <span class="material-symbols-outlined text-3xl" data-icon="menu_book"
+                            data-weight="fill">menu_book</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3 uppercase">Printed Material</h3>
+                    <p class="font-body text-text-main group-hover:text-primary transition-colors">Comprehensive,
+                        updated study booklets delivered to your doorstep covering the entire syllabus.</p>
+                </div>
+                <!-- Feature Card 6 -->
+                <div class="group bg-surface text-slate border-2 border-slate p-8 rounded brutal-card">
+                    <div
+                        class="w-14 h-14 bg-accent border-2 border-slate rounded mb-6 flex items-center justify-center text-slate transform group-hover:-translate-y-2 transition-transform shadow-hard">
+                        <span class="material-symbols-outlined text-3xl" data-icon="play_circle"
+                            data-weight="fill">play_circle</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-3 uppercase">Hybrid Learning</h3>
+                    <p class="font-body text-text-main group-hover:text-primary transition-colors">Flexibility to attend
+                        live classes offline or stream them online with unlimited recorded backups.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer Area (Simplified framing for the home page) -->
+    <footer class="bg-surface border-t-2 border-slate pt-16 pb-8">
+        <div class="max-w-[1280px] mx-auto px-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-8 border-b-2 border-slate pb-8">
+                <div class="flex items-center gap-4 text-slate">
+                    <div class="size-8 text-primary">
+                        <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <g clip-path="url(#clip0_6_330)">
+                                <path clip-rule="evenodd"
+                                    d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z"
+                                    fill="currentColor" fill-rule="evenodd"></path>
+                            </g>
+                        </svg>
+                    </div>
+                    <h2 class="text-slate text-2xl font-extrabold leading-tight tracking-[-0.015em] uppercase">Ravindra
+                        IAS</h2>
+                </div>
+                <div class="flex gap-6">
+                    <a class="w-10 h-10 border-2 border-slate rounded flex items-center justify-center hover:bg-primary hover:text-white transition-colors brutal-btn shadow-hard"
+                        href="#">
+                        <span class="material-symbols-outlined" data-icon="link">link</span>
+                    </a>
+                    <a class="w-10 h-10 border-2 border-slate rounded flex items-center justify-center hover:bg-primary hover:text-white transition-colors brutal-btn shadow-hard"
+                        href="#">
+                        <span class="material-symbols-outlined" data-icon="mail">mail</span>
+                    </a>
+                </div>
+            </div>
+            <div class="text-center font-body text-sm font-semibold text-text-main uppercase tracking-widest">
+                © 2024 Ravindra IAS. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    <!-- Persistent Floating Action Button (Free Counselling) -->
+    <div class="fixed bottom-8 right-8 z-50">
+        <a
+            class="brutal-fab flex items-center gap-3 bg-primary text-white border-2 border-slate px-6 py-4 rounded group"
+            href="free_counselling.html">
+            <span class="material-symbols-outlined text-2xl animate-pulse"
+                data-icon="support_agent">support_agent</span>
+            <span class="font-display font-bold uppercase tracking-wide text-base group-hover:underline">Free
+                Counselling</span>
+        </a>
+    </div>
+</body>
+
+</html>

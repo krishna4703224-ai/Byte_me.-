@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Ravindra IAS - Free Counselling</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=Epilogue:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#F26419",
+                        "background-light": "#F4F6F8",
+                        "background-dark": "#14213D",
+                        "surface": "#FFFFFF",
+                        "slate-dark": "#14213D",
+                        "text-main": "#22223B",
+                        "muted": "#8D99AE",
+                        "accent": "#F6AE2D",
+                        "error": "#E63946",
+                        "success": "#2A9D8F"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Epilogue", "sans-serif"]
+                    },
+                    boxShadow: {
+                        "hard": "6px 6px 0px #14213D",
+                        "hard-hover": "4px 4px 0px #14213D",
+                        "hard-white": "6px 6px 0px #FFFFFF",
+                        "hard-white-hover": "4px 4px 0px #FFFFFF"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "4px",
+                        "lg": "4px",
+                        "xl": "4px",
+                        "full": "9999px"
+                    },
+                    keyframes: {
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-4px)' },
+                            '20%, 40%, 60%, 80%': { transform: 'translateX(4px)' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(100%)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        slideOutLeft: {
+                            '0%': { transform: 'translateX(0)', opacity: '1' },
+                            '100%': { transform: 'translateX(-100%)', opacity: '0' },
+                        },
+                        confettiPop: {
+                            '0%': { transform: 'scale(0)', opacity: '0' },
+                            '50%': { transform: 'scale(1.2)', opacity: '1' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        }
+                    },
+                    animation: {
+                        'shake': 'shake 0.4s ease-in-out',
+                        'slide-in-right': 'slideInRight 0.3s ease-out forwards',
+                        'slide-out-left': 'slideOutLeft 0.3s ease-out forwards',
+                        'confetti-pop': 'confettiPop 0.5s ease-out forwards'
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        /* Custom styles for brutalist aesthetic */
+        .brutalist-input {
+            border: 1px solid var(--color-muted);
+            border-radius: var(--radius);
+            transition: all 0.2s ease;
+        }
+
+        .brutalist-input:focus {
+            border: 2px solid #F26419;
+            outline: none;
+            box-shadow: 4px 4px 0px rgba(20, 33, 61, 0.1);
+        }
+
+        .floating-label-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .floating-label-input {
+            width: 100%;
+            height: 56px;
+            padding: 24px 16px 8px;
+            border: 1px solid #8D99AE;
+            border-radius: 4px;
+            background-color: transparent;
+            font-family: 'Epilogue', sans-serif;
+            color: #22223B;
+            transition: all 0.2s ease;
+        }
+
+        .floating-label-input:focus {
+            border: 2px solid #F26419;
+            outline: none;
+        }
+
+        .floating-label {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8D99AE;
+            font-family: 'Epilogue', sans-serif;
+            font-size: 16px;
+            pointer-events: none;
+            transition: all 0.2s ease;
+        }
+
+        .floating-label-input:focus~.floating-label,
+        .floating-label-input:not(:placeholder-shown)~.floating-label {
+            top: 16px;
+            font-size: 12px;
+            color: #F26419;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            font-weight: 500;
+        }
+
+        .floating-label-input:not(:focus):not(:placeholder-shown)~.floating-label {
+            color: #8D99AE;
+        }
+
+        .brutalist-btn {
+            background-color: #F26419;
+            color: #FFFFFF;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 16px 32px;
+            border: 2px solid #14213D;
+            border-radius: 4px;
+            box-shadow: 6px 6px 0px #14213D;
+            transition: all 0.1s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .brutalist-btn:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0px #14213D;
+        }
+
+        .brutalist-btn:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0px 0px 0px #14213D;
+        }
+
+        .brutalist-btn-secondary {
+            background-color: #FFFFFF;
+            color: #14213D;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 16px 32px;
+            border: 2px solid #14213D;
+            border-radius: 4px;
+            transition: all 0.1s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .brutalist-btn-secondary:hover {
+            background-color: #F4F6F8;
+        }
+
+        /* Hide scrollbar for step container */
+        .step-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .step-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Radio Pill Styles */
+        .radio-pill-input:checked+.radio-pill-label {
+            background-color: #14213D;
+            color: #FFFFFF;
+            border-color: #14213D;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-text-main font-body min-h-screen overflow-hidden antialiased">
+    <!-- Progress Bar (Fixed Top) -->
+    <div class="fixed top-0 left-0 w-full h-2 z-50 bg-background-light">
+        <div class="h-full bg-primary transition-all duration-500 ease-out" style="width: 33%;"></div>
+    </div>
+    <!-- Minimal Header (Back to Main) -->
+    <header class="absolute top-0 left-0 w-full z-40 p-6 flex justify-between items-center pointer-events-none">
+        <a aria-label="Go back"
+            class="pointer-events-auto w-12 h-12 bg-surface border-2 border-slate-dark rounded-full flex items-center justify-center shadow-hard hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-hard-hover transition-all text-slate-dark group"
+            href="index.html">
+            <span class="material-symbols-outlined group-hover:-translate-x-1 transition-transform"
+                data-icon="arrow_back">arrow_back</span>
+        </a>
+        <!-- Brand / Trust indicator in header -->
+        <div
+            class="pointer-events-auto bg-surface border-2 border-slate-dark px-4 py-2 rounded-full font-display font-bold text-sm uppercase tracking-wider flex items-center gap-2 shadow-hard">
+            <div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+            Ravindra IAS
+        </div>
+    </header>
+    <div class="flex h-screen w-full">
+        <!-- Left Panel: Social Proof (Dark/Slate) -->
+        <div
+            class="hidden lg:flex w-1/2 bg-slate-dark relative overflow-hidden flex-col justify-between p-12 pt-32 pb-12">
+            <!-- Decorative background elements -->
+            <div
+                class="absolute -top-24 -left-24 w-96 h-96 bg-primary opacity-10 rounded-full blur-3xl pointer-events-none">
+            </div>
+            <div
+                class="absolute bottom-10 right-10 w-64 h-64 bg-accent opacity-10 rounded-full blur-3xl pointer-events-none">
+            </div>
+            <div class="z-10 max-w-lg relative">
+                <!-- PageHeading logic adapted for dark background -->
+                <div class="flex flex-col gap-4 mb-12">
+                    <h1 class="font-display font-extrabold text-5xl text-surface leading-[1.1] tracking-tight">
+                        Crack UPSC with the <span class="text-primary relative inline-block">right mentor
+                            <svg class="absolute -bottom-2 left-0 w-full h-3 text-primary" preserveaspectratio="none"
+                                viewbox="0 0 100 10">
+                                <path d="M0 5 Q 50 10 100 5" fill="none" stroke="currentColor" stroke-width="4"></path>
+                            </svg>
+                        </span>
+                    </h1>
+                    <p class="font-body text-muted text-lg leading-relaxed mt-4">
+                        Stop guessing your prep strategy. Get personalized, brutally honest guidance from experts who
+                        have been there and done that.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-4 mb-16">
+                    <div
+                        class="flex flex-col gap-2 rounded border-2 border-surface/20 bg-surface/5 p-4 items-start backdrop-blur-sm">
+                        <p class="text-surface font-display text-3xl font-bold leading-tight">10,000+</p>
+                        <p class="text-muted font-body text-sm uppercase tracking-wider font-medium">Aspirants Mentored
+                        </p>
+                    </div>
+                    <div
+                        class="flex flex-col gap-2 rounded border-2 border-surface/20 bg-surface/5 p-4 items-start backdrop-blur-sm">
+                        <p class="text-surface font-display text-3xl font-bold leading-tight">500+</p>
+                        <p class="text-muted font-body text-sm uppercase tracking-wider font-medium">Top Ranks Secured
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- Testimonial Carousel (Static for this view) -->
+            <div class="z-10 relative">
+                <div
+                    class="bg-surface border-2 border-slate-dark rounded p-6 shadow-hard-white max-w-md transform -rotate-1 hover:rotate-0 transition-transform duration-300">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div
+                            class="w-16 h-16 rounded-full overflow-hidden border-2 border-slate-dark bg-background-light">
+                            <img alt="Student avatar" class="w-full h-full object-cover"
+                                data-alt="professional headshot of a young indian woman smiling warmly against a neutral background"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMjGuoa_zHOnJQ4rP78LSdxCtAfcoUdq6IYKfSXmkwswN68v88-4ddNbiHIX-O7jazUYtAnpgFeYk5uOx8Q7a_spz4oDBQ7zOknpev06oYues_LjZmVgYYIHqWnST7ZZ6EkyZ4d04P09V7Mkp8pBknAvQpFmYU3oTkUELAM-riMU2R28w2roZaYVntbxMMW_m9cVOBTu1x9V4i6NlRpQpGOHivPpk-QRAvPzrzqRBDjujm-6IlEuU4xYn0-D_GdfrOo7Kr7fNKGc0" />
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-slate-dark text-lg">Priya Sharma</h3>
+                            <div class="flex items-center gap-2">
+                                <span
+                                    class="bg-accent text-slate-dark text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wider">AIR
+                                    42</span>
+                                <span class="text-muted text-sm font-medium">UPSC 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="font-body text-text-main italic">
+                        "The counselling session was a wake-up call. They didn't just sell me a course; they tore down
+                        my flawed strategy and rebuilt it. The mentorship here is unmatched."
+                    </p>
+                    <div class="mt-4 flex text-accent">
+                        <span class="material-symbols-outlined fill" data-icon="star">star</span>
+                        <span class="material-symbols-outlined fill" data-icon="star">star</span>
+                        <span class="material-symbols-outlined fill" data-icon="star">star</span>
+                        <span class="material-symbols-outlined fill" data-icon="star">star</span>
+                        <span class="material-symbols-outlined fill" data-icon="star">star</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Right Panel: Form Area (White) -->
+        <div
+            class="w-full lg:w-1/2 bg-surface relative flex flex-col justify-center items-center p-8 pt-24 overflow-y-auto">
+            <div class="w-full max-w-[480px] relative">
+                <!-- Step Indicators (Text) -->
+                <div class="mb-8 flex justify-between items-end border-b-2 border-background-light pb-4">
+                    <div>
+                        <p class="text-primary font-display font-bold text-sm uppercase tracking-wider mb-1">Step 1 of 3
+                        </p>
+                        <h2 class="font-display font-extrabold text-3xl text-slate-dark">Basic Info</h2>
+                    </div>
+                    <span class="material-symbols-outlined text-muted text-3xl" data-icon="person">person</span>
+                </div>
+                <!-- Form Wizard Container -->
+                <div class="relative w-full overflow-hidden min-h-[400px]">
+                    <!-- Step 1: Basic Info (Active) -->
+                    <div class="absolute top-0 left-0 w-full transition-transform duration-300 transform translate-x-0 opacity-100"
+                        id="step1">
+                        <form
+                            onsubmit="event.preventDefault(); document.getElementById('step1').classList.remove('translate-x-0', 'opacity-100'); document.getElementById('step1').classList.add('-translate-x-full', 'opacity-0'); document.getElementById('step2').classList.remove('translate-x-full', 'opacity-0', 'hidden'); document.getElementById('step2').classList.add('translate-x-0', 'opacity-100');">
+                            <div class="floating-label-group">
+                                <input class="floating-label-input" id="fullName" placeholder=" " required=""
+                                    type="text" />
+                                <label class="floating-label" for="fullName">Full Name</label>
+                            </div>
+                            <div class="floating-label-group">
+                                <input class="floating-label-input" id="email" placeholder=" " required=""
+                                    type="email" />
+                                <label class="floating-label" for="email">Email Address</label>
+                            </div>
+                            <div class="floating-label-group mb-8">
+                                <input class="floating-label-input" id="phone" pattern="[0-9]{10}" placeholder=" "
+                                    required="" type="tel" />
+                                <label class="floating-label" for="phone">Phone Number (10 digits)</label>
+                            </div>
+                            <button class="brutalist-btn w-full text-lg py-4 group" type="submit">
+                                Next Step
+                                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform"
+                                    data-icon="arrow_forward">arrow_forward</span>
+                            </button>
+                            <p
+                                class="text-center text-muted text-sm mt-4 font-medium flex items-center justify-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]" data-icon="lock">lock</span>
+                                Your information is secure
+                            </p>
+                        </form>
+                    </div>
+                    <!-- Step 2: Details (Hidden) -->
+                    <div class="absolute top-0 left-0 w-full transition-transform duration-300 transform translate-x-full opacity-0 hidden"
+                        id="step2">
+                        <form
+                            onsubmit="event.preventDefault(); document.getElementById('step2').classList.remove('translate-x-0', 'opacity-100'); document.getElementById('step2').classList.add('-translate-x-full', 'opacity-0'); document.getElementById('step3').classList.remove('translate-x-full', 'opacity-0', 'hidden'); document.getElementById('step3').classList.add('translate-x-0', 'opacity-100');">
+                            <!-- Internal Header for Step 2 -->
+                            <div class="mb-6 -mt-20">
+                                <p class="text-primary font-display font-bold text-sm uppercase tracking-wider mb-1">
+                                    Step 2 of 3</p>
+                                <h2 class="font-display font-extrabold text-3xl text-slate-dark">Attempt Details</h2>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block font-display font-bold text-slate-dark mb-3">Target Year</label>
+                                <div class="grid grid-cols-3 gap-3">
+                                    <div>
+                                        <input class="radio-pill-input hidden" id="year24" name="year" required=""
+                                            type="radio" />
+                                        <label
+                                            class="radio-pill-label block text-center py-3 border-2 border-muted rounded cursor-pointer font-bold transition-colors"
+                                            for="year24">2024</label>
+                                    </div>
+                                    <div>
+                                        <input class="radio-pill-input hidden" id="year25" name="year" type="radio" />
+                                        <label
+                                            class="radio-pill-label block text-center py-3 border-2 border-muted rounded cursor-pointer font-bold transition-colors"
+                                            for="year25">2025</label>
+                                    </div>
+                                    <div>
+                                        <input class="radio-pill-input hidden" id="year26" name="year" type="radio" />
+                                        <label
+                                            class="radio-pill-label block text-center py-3 border-2 border-muted rounded cursor-pointer font-bold transition-colors"
+                                            for="year26">2026+</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block font-display font-bold text-slate-dark mb-3">Medium</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <input class="radio-pill-input hidden" id="medEng" name="medium" required=""
+                                            type="radio" />
+                                        <label
+                                            class="radio-pill-label block text-center py-3 border-2 border-muted rounded cursor-pointer font-bold transition-colors"
+                                            for="medEng">English</label>
+                                    </div>
+                                    <div>
+                                        <input class="radio-pill-input hidden" id="medHin" name="medium" type="radio" />
+                                        <label
+                                            class="radio-pill-label block text-center py-3 border-2 border-muted rounded cursor-pointer font-bold transition-colors"
+                                            for="medHin">Hindi</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="floating-label-group mb-8">
+                                <input class="floating-label-input" id="optional" placeholder=" " type="text" />
+                                <label class="floating-label" for="optional">Optional Subject (if decided)</label>
+                            </div>
+                            <div class="flex gap-4">
+                                <button class="brutalist-btn-secondary px-6"
+                                    onclick="document.getElementById('step2').classList.remove('translate-x-0', 'opacity-100'); document.getElementById('step2').classList.add('translate-x-full', 'opacity-0'); setTimeout(() =&gt; {document.getElementById('step2').classList.add('hidden'); document.getElementById('step1').classList.remove('-translate-x-full', 'opacity-0'); document.getElementById('step1').classList.add('translate-x-0', 'opacity-100');}, 300);"
+                                    type="button">
+                                    <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                                </button>
+                                <button class="brutalist-btn flex-1 text-lg py-4 group" type="submit">
+                                    Continue
+                                    <span
+                                        class="material-symbols-outlined group-hover:translate-x-1 transition-transform"
+                                        data-icon="arrow_forward">arrow_forward</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- Step 3: Scheduling (Hidden) -->
+                    <div class="absolute top-0 left-0 w-full transition-transform duration-300 transform translate-x-full opacity-0 hidden"
+                        id="step3">
+                        <form
+                            onsubmit="event.preventDefault(); document.getElementById('step3').classList.remove('translate-x-0', 'opacity-100'); document.getElementById('step3').classList.add('-translate-x-full', 'opacity-0'); document.getElementById('success').classList.remove('translate-x-full', 'opacity-0', 'hidden'); document.getElementById('success').classList.add('translate-x-0', 'opacity-100', 'flex');">
+                            <!-- Internal Header for Step 3 -->
+                            <div class="mb-6 -mt-20">
+                                <p class="text-primary font-display font-bold text-sm uppercase tracking-wider mb-1">
+                                    Step 3 of 3</p>
+                                <h2 class="font-display font-extrabold text-3xl text-slate-dark">Schedule Call</h2>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block font-display font-bold text-slate-dark mb-3">Preferred Date</label>
+                                <input
+                                    class="w-full h-14 px-4 border-2 border-muted rounded font-body focus:border-primary focus:outline-none text-slate-dark font-medium"
+                                    required="" type="date" />
+                            </div>
+                            <div class="mb-8">
+                                <label class="block font-display font-bold text-slate-dark mb-3">Time Slot</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <input class="radio-pill-input hidden" id="t1" name="time" required=""
+                                            type="radio" />
+                                        <label
+                                            class="radio-pill-label block text-center py-3 border-2 border-muted rounded cursor-pointer font-bold text-sm"
+                                            for="t1">Morning (10-12)</label>
+                                    </div>
+                                    <div>
+                                        <input class="radio-pill-input hidden" id="t2" name="time" type="radio" />
+                                        <label
+                                            class="radio-pill-label block text-center py-3 border-2 border-muted rounded cursor-pointer font-bold text-sm"
+                                            for="t2">Afternoon (2-4)</label>
+                                    </div>
+                                    <div>
+                                        <input class="radio-pill-input hidden" id="t3" name="time" type="radio" />
+                                        <label
+                                            class="radio-pill-label block text-center py-3 border-2 border-muted rounded cursor-pointer font-bold text-sm"
+                                            for="t3">Evening (5-7)</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <button class="brutalist-btn-secondary px-6"
+                                    onclick="document.getElementById('step3').classList.remove('translate-x-0', 'opacity-100'); document.getElementById('step3').classList.add('translate-x-full', 'opacity-0'); setTimeout(() =&gt; {document.getElementById('step3').classList.add('hidden'); document.getElementById('step2').classList.remove('-translate-x-full', 'opacity-0', 'hidden'); document.getElementById('step2').classList.add('translate-x-0', 'opacity-100');}, 300);"
+                                    type="button">
+                                    <span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+                                </button>
+                                <button
+                                    class="brutalist-btn flex-1 text-lg py-4 group bg-slate-dark border-slate-dark hover:bg-slate-dark/90"
+                                    type="submit">
+                                    Confirm Booking
+                                    <span
+                                        class="material-symbols-outlined group-hover:translate-x-1 transition-transform"
+                                        data-icon="check_circle">check_circle</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <!-- Success State (Hidden) -->
+                    <div class="absolute top-0 left-0 w-full h-full transition-transform duration-500 transform translate-x-full opacity-0 hidden flex-col items-center justify-center text-center pb-12"
+                        id="success">
+                        <div
+                            class="w-24 h-24 bg-success rounded-full flex items-center justify-center mb-6 border-4 border-slate-dark shadow-hard animate-confetti-pop">
+                            <span class="material-symbols-outlined text-surface text-5xl font-bold"
+                                data-icon="done">done</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-3xl text-slate-dark mb-2">Booking Confirmed!</h2>
+                        <p class="font-body text-muted mb-8 max-w-sm">
+                            We've sent a calendar invite to your email. Our mentor will call you at the scheduled time.
+                        </p>
+                        <div
+                            class="w-full p-6 border-2 border-slate-dark rounded bg-background-light mb-8 text-left relative overflow-hidden">
+                            <div
+                                class="absolute top-0 right-0 w-16 h-16 bg-accent opacity-20 rounded-bl-full pointer-events-none">
+                            </div>
+                            <h3 class="font-display font-bold text-slate-dark mb-2">Next Step: Join the Community</h3>
+                            <p class="text-sm text-text-main mb-4">Get daily current affairs and connect with serious
+                                aspirants.</p>
+                            <button
+                                class="brutalist-btn w-full !bg-[#25D366] !border-slate-dark hover:!bg-[#20bd5a] text-slate-dark flex justify-center items-center gap-2">
+                                <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z">
+                                    </path>
+                                </svg>
+                                Join WhatsApp Group
+                            </button>
+                        </div>
+                        <a class="text-slate-dark font-bold underline hover:text-primary transition-colors"
+                            href="index.html">Return to Home</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Minimal footer inside right panel -->
+            <div class="absolute bottom-6 w-full text-center">
+                <p class="text-xs text-muted font-medium">By proceeding, you agree to our <a
+                        class="underline hover:text-primary" href="#">Terms</a> &amp; <a
+                        class="underline hover:text-primary" href="#">Privacy Policy</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

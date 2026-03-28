@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Study Resources - Ravindra IAS</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=Epilogue:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#F26419",
+                        "background-light": "#F4F6F8",
+                        "surface": "#FFFFFF",
+                        "slate": "#14213D",
+                        "text": "#22223B",
+                        "muted": "#8D99AE",
+                        "accent": "#F6AE2D",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Epilogue", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "4px",
+                        "sm": "4px",
+                        "md": "4px",
+                        "lg": "4px",
+                        "xl": "4px",
+                        "2xl": "4px",
+                        "3xl": "4px",
+                        "full": "9999px",
+                    },
+                    boxShadow: {
+                        'brutal': '6px 6px 0px #14213D',
+                        'brutal-sm': '4px 4px 0px #14213D',
+                        'brutal-hover': '2px 2px 0px #14213D',
+                    },
+                    transitionProperty: {
+                        'brutal': 'all',
+                    },
+                    transitionDuration: {
+                        'brutal': '150ms',
+                    },
+                    transitionTimingFunction: {
+                        'brutal': 'ease-in-out',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+            background-color: #F4F6F8;
+            color: #22223B;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        /* Brutalist Button Hover Effects */
+        .btn-brutal {
+            transition: all 150ms ease-in-out;
+            box-shadow: 6px 6px 0px #14213D;
+        }
+
+        .btn-brutal:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0px #14213D;
+        }
+
+        .btn-brutal:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0px 0px 0px #14213D;
+        }
+
+        /* Card Hover Effects */
+        .card-brutal {
+            transition: all 200ms ease-in-out;
+            border: 2px solid #14213D;
+        }
+
+        .card-brutal:hover {
+            transform: translateY(-4px);
+            border-color: #F26419;
+            box-shadow: 8px 8px 0px #14213D;
+        }
+
+        /* PDF Link Hover */
+        .pdf-link:hover .pdf-icon {
+            transform: rotate(15deg);
+            color: #F26419;
+        }
+
+        .pdf-link:hover .pdf-text {
+            color: #F26419;
+        }
+
+        /* Modal Overlay - Hidden by default for demo */
+        #email-modal {
+            display: none;
+        }
+
+        #email-modal.target\:show:target {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased">
+    <!-- Shared TopNavBar (Included based on logic: Destination Screen) -->
+    <div class="relative flex h-auto w-full flex-col bg-surface border-b-[2px] border-slate z-50">
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="px-4 sm:px-8 lg:px-40 flex flex-1 justify-center py-0">
+                <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+                    <header class="flex items-center justify-between whitespace-nowrap py-4 h-[80px]">
+                        <div class="flex items-center gap-4 text-slate">
+                            <div class="size-8 text-primary">
+                                <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                    <g clip-path="url(#clip0_6_330)">
+                                        <path clip-rule="evenodd"
+                                            d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z"
+                                            fill="currentColor" fill-rule="evenodd"></path>
+                                    </g>
+                                    <defs>
+                                        <clippath id="clip0_6_330">
+                                            <rect fill="white" height="48" width="48"></rect>
+                                        </clippath>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <h2
+                                class="text-slate text-2xl font-display font-extrabold leading-tight tracking-[-0.015em]">
+                                Ravindra IAS</h2>
+                        </div>
+                        <div class="hidden md:flex flex-1 justify-end gap-8 items-center">
+                            <nav class="flex items-center gap-9">
+                                <a class="text-slate hover:text-primary transition-colors text-base font-display font-bold leading-normal uppercase tracking-wide"
+                                    href="index.html">Home</a>
+                                <a class="text-slate hover:text-primary transition-colors text-base font-display font-bold leading-normal uppercase tracking-wide"
+                                    href="course_explorer.html">Courses</a>
+                                <a class="text-primary text-base font-display font-bold leading-normal uppercase tracking-wide border-b-2 border-primary pb-1"
+                                    href="study_resources.html">Study Resources</a>
+                            </nav>
+                            <div class="flex items-center gap-4">
+                                <a class="text-slate font-display font-bold text-sm uppercase tracking-wide hover:text-primary transition-colors"
+                                    href="#">Login</a>
+                                <a class="btn-brutal flex items-center justify-center bg-primary text-surface font-display font-bold uppercase tracking-wide px-6 h-12 border-2 border-slate"
+                                    href="free_counselling.html">
+                                    Enrol Now
+                                </a>
+                            </div>
+                        </div>
+                        <!-- Mobile Menu Button (simplified for demo) -->
+                        <div class="md:hidden flex items-center">
+                            <button class="text-slate">
+                                <span class="material-symbols-outlined" style="font-size: 32px;">menu</span>
+                            </button>
+                        </div>
+                    </header>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-4 sm:px-8 lg:px-40 py-12 relative">
+        <!-- Header Section -->
+        <div class="mb-10 border-b-2 border-slate pb-8">
+            <h1 class="font-display font-extrabold text-5xl text-slate mb-4 uppercase">Study Resources</h1>
+            <p class="text-lg text-text max-w-2xl leading-relaxed">High-value UPSC study materials, daily analysis, and
+                mock tests. Filter below to find exactly what you need to accelerate your preparation.</p>
+        </div>
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap gap-3 mb-10">
+            <button
+                class="px-6 py-2 rounded-full border-2 border-slate bg-slate text-surface font-display font-bold text-sm uppercase tracking-wide transition-colors">All</button>
+            <button
+                class="px-6 py-2 rounded-full border-2 border-slate bg-surface text-slate hover:bg-background-light font-display font-bold text-sm uppercase tracking-wide transition-colors">Daily
+                Current Affairs</button>
+            <button
+                class="px-6 py-2 rounded-full border-2 border-slate bg-surface text-slate hover:bg-background-light font-display font-bold text-sm uppercase tracking-wide transition-colors">Editorials</button>
+            <button
+                class="px-6 py-2 rounded-full border-2 border-slate bg-surface text-slate hover:bg-background-light font-display font-bold text-sm uppercase tracking-wide transition-colors">Mock
+                Tests</button>
+            <button
+                class="px-6 py-2 rounded-full border-2 border-slate bg-surface text-slate hover:bg-background-light font-display font-bold text-sm uppercase tracking-wide transition-colors">NCERT
+                Summaries</button>
+        </div>
+        <!-- Masonry Layout (CSS Grid approximation for simplicity while maintaining structure) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+            <!-- Featured Article (Span 2) -->
+            <article
+                class="card-brutal bg-surface md:col-span-2 shadow-[6px_6px_0px_#14213D] flex flex-col h-full overflow-hidden group cursor-pointer relative">
+                <div
+                    class="absolute top-4 left-4 bg-accent text-slate font-display font-bold uppercase text-xs px-3 py-1 border-2 border-slate z-10 shadow-[2px_2px_0px_#14213D]">
+                    Today's Top</div>
+                <div class="h-64 w-full border-b-2 border-slate overflow-hidden bg-slate relative">
+                    <img alt="Detailed close up of a newspaper article with a cup of coffee and spectacles on a wooden desk"
+                        class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500 mix-blend-luminosity"
+                        data-alt="Detailed close up of a newspaper article with a cup of coffee and spectacles on a wooden desk"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuML93rFLEJYADiYFrgkbnKGRZQXzED8POqS6MvUBk9hf2XGLc-pXEAJR-RIZSeaSJr_V4Kgp7g-Sf3Rhi_Q3RWInpavnQ1M56Nhtmhhan8P_-hvX68TgItM2_SPnijKGEX2iUqTNb88i_w6497U_4XIKiTz7NMNx8nG_ihnz6V4etNAaUXBCqv0BrfdnXUDqwAW2s_ysFXXfo77kzZix6-GpQhnDkYRB6CjR4rglZZcqOTc_nFSw__aS2JsZQ6DxDtZUfxE0OWQo" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate/80 to-transparent"></div>
+                </div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div class="flex items-center gap-2 mb-3 text-sm text-muted font-bold uppercase tracking-wide">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">calendar_today</span>
+                        <span>Oct 24, 2023</span>
+                        <span class="mx-2">•</span>
+                        <span class="material-symbols-outlined" style="font-size: 16px;">person</span>
+                        <span>Dr. Anjali Sharma</span>
+                    </div>
+                    <h2
+                        class="font-display font-extrabold text-3xl text-slate mb-3 group-hover:text-primary transition-colors leading-tight">
+                        The Hindu Editorial Breakdown: Economic Reforms &amp; Geopolitics</h2>
+                    <p class="text-text mb-6 flex-1">A comprehensive analysis of today's leading editorial focusing on
+                        India's evolving economic policies in the context of recent global geopolitical shifts. Crucial
+                        for GS Paper 2 and 3.</p>
+                    <div class="mt-auto">
+                        <span
+                            class="inline-flex items-center gap-2 text-primary font-display font-bold uppercase tracking-wide border-b-2 border-transparent group-hover:border-primary pb-1 transition-all">
+                            Read Full Analysis
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </span>
+                    </div>
+                </div>
+            </article>
+            <!-- PDF Resource List Card -->
+            <div class="card-brutal bg-surface shadow-[6px_6px_0px_#14213D] flex flex-col h-full p-6">
+                <div class="flex items-center justify-between border-b-2 border-slate pb-4 mb-4">
+                    <h3 class="font-display font-extrabold text-xl text-slate uppercase">Latest Downloads</h3>
+                    <span class="material-symbols-outlined text-primary"
+                        style="font-variation-settings: 'FILL' 1;">download</span>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <!-- PDF Item 1 (Triggers Modal) -->
+                    <a class="pdf-link flex items-start gap-4 p-3 border-2 border-transparent hover:border-slate hover:bg-background-light transition-all rounded-sm group"
+                        href="#email-modal">
+                        <div
+                            class="bg-slate text-surface p-2 rounded-sm border-2 border-slate group-hover:bg-primary group-hover:border-primary transition-colors flex-shrink-0">
+                            <span
+                                class="material-symbols-outlined pdf-icon transition-transform duration-300">picture_as_pdf</span>
+                        </div>
+                        <div>
+                            <h4
+                                class="font-display font-bold text-slate pdf-text transition-colors text-sm leading-tight mb-1">
+                                Prelims 2024 Quick Revision Notes (Polity)</h4>
+                            <div class="flex items-center gap-3 text-xs text-muted font-bold uppercase tracking-wide">
+                                <span>2.4 MB</span>
+                                <span>•</span>
+                                <span>Added Today</span>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- PDF Item 2 -->
+                    <a class="pdf-link flex items-start gap-4 p-3 border-2 border-transparent hover:border-slate hover:bg-background-light transition-all rounded-sm group"
+                        href="#email-modal">
+                        <div
+                            class="bg-slate text-surface p-2 rounded-sm border-2 border-slate group-hover:bg-primary group-hover:border-primary transition-colors flex-shrink-0">
+                            <span
+                                class="material-symbols-outlined pdf-icon transition-transform duration-300">picture_as_pdf</span>
+                        </div>
+                        <div>
+                            <h4
+                                class="font-display font-bold text-slate pdf-text transition-colors text-sm leading-tight mb-1">
+                                Monthly Current Affairs Digest - Sept</h4>
+                            <div class="flex items-center gap-3 text-xs text-muted font-bold uppercase tracking-wide">
+                                <span>5.1 MB</span>
+                                <span>•</span>
+                                <span>2 Days ago</span>
+                            </div>
+                        </div>
+                    </a>
+                    <!-- PDF Item 3 -->
+                    <a class="pdf-link flex items-start gap-4 p-3 border-2 border-transparent hover:border-slate hover:bg-background-light transition-all rounded-sm group"
+                        href="#email-modal">
+                        <div
+                            class="bg-slate text-surface p-2 rounded-sm border-2 border-slate group-hover:bg-primary group-hover:border-primary transition-colors flex-shrink-0">
+                            <span
+                                class="material-symbols-outlined pdf-icon transition-transform duration-300">description</span>
+                        </div>
+                        <div>
+                            <h4
+                                class="font-display font-bold text-slate pdf-text transition-colors text-sm leading-tight mb-1">
+                                GS Paper 1 Mock Test with Solutions</h4>
+                            <div class="flex items-center gap-3 text-xs text-muted font-bold uppercase tracking-wide">
+                                <span>1.8 MB</span>
+                                <span>•</span>
+                                <span>1 Week ago</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <a class="mt-6 text-center text-sm font-display font-bold text-slate uppercase tracking-wide hover:text-primary transition-colors border-t-2 border-slate pt-4"
+                    href="#">
+                    View All Downloads
+                </a>
+            </div>
+            <!-- Standard Article Card 1 -->
+            <article
+                class="card-brutal bg-surface shadow-[6px_6px_0px_#14213D] flex flex-col h-full overflow-hidden group cursor-pointer">
+                <div class="h-48 w-full border-b-2 border-slate overflow-hidden">
+                    <img alt="Stack of heavy academic books on a dark wooden table with soft library lighting"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        data-alt="Stack of heavy academic books on a dark wooden table with soft library lighting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU73PBEVH5BRdHbP2cjuppwzrthjI9Lu6QSvbSi4RIuQFUVghcRgP2syJM3HQJPs6YSCqVqMlGfLHhuH2ueeEvzB98Er-OjwPMnelXrTteMaUvSbUXqDYnUU2cHTqndCITccHe8m56RAa5-hsFOtpZ3W5e-eHQez4x1KIjUp-wAF3FNTOBBZOt3qEG8_U_NiCEptSHQE0NoVBWrVzcqLttZrcIw3Yp6xU-WziIbKXCRY-_na0Q2FJEf0bHaGBCRGc5fxav3DuygzU" />
+                </div>
+                <div class="p-5 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <span
+                            class="text-xs font-display font-bold text-primary uppercase tracking-wide border-2 border-primary px-2 py-0.5">NCERT
+                            Summary</span>
+                        <span class="text-xs text-muted font-bold uppercase">Oct 23</span>
+                    </div>
+                    <h2
+                        class="font-display font-extrabold text-xl text-slate mb-2 group-hover:text-primary transition-colors leading-tight">
+                        Class 11 History: Themes in World History - Chapter 4</h2>
+                    <p class="text-text text-sm mb-4 flex-1 line-clamp-3">A concise, point-wise breakdown of the central
+                        Islamic lands, focusing on political expansion and cultural developments vital for Prelims.</p>
+                    <span
+                        class="inline-flex items-center gap-1 text-slate font-display font-bold uppercase text-sm tracking-wide group-hover:text-primary transition-colors">
+                        Read Summary
+                        <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span>
+                    </span>
+                </div>
+            </article>
+            <!-- Standard Article Card 2 -->
+            <article
+                class="card-brutal bg-surface shadow-[6px_6px_0px_#14213D] flex flex-col h-full overflow-hidden group cursor-pointer">
+                <div
+                    class="h-48 w-full border-b-2 border-slate overflow-hidden bg-slate flex items-center justify-center relative">
+                    <!-- Abstract representation for Mock Test -->
+                    <div class="absolute inset-0 opacity-20"
+                        style="background-image: radial-gradient(#ffffff 2px, transparent 2px); background-size: 20px 20px;">
+                    </div>
+                    <span class="material-symbols-outlined text-surface z-10"
+                        style="font-size: 64px; font-variation-settings: 'FILL' 1;">quiz</span>
+                </div>
+                <div class="p-5 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <span
+                            class="text-xs font-display font-bold text-slate uppercase tracking-wide border-2 border-slate px-2 py-0.5">Daily
+                            Quiz</span>
+                        <span class="text-xs text-muted font-bold uppercase">Oct 24</span>
+                    </div>
+                    <h2
+                        class="font-display font-extrabold text-xl text-slate mb-2 group-hover:text-primary transition-colors leading-tight">
+                        Mini Mock: Indian Geography &amp; Environment</h2>
+                    <p class="text-text text-sm mb-4 flex-1 line-clamp-3">Test your knowledge with today's 15-question
+                        mini mock test covering static geography and recent environmental conventions.</p>
+                    <span
+                        class="inline-flex items-center gap-1 text-slate font-display font-bold uppercase text-sm tracking-wide group-hover:text-primary transition-colors">
+                        Start Quiz
+                        <span class="material-symbols-outlined" style="font-size: 18px;">play_arrow</span>
+                    </span>
+                </div>
+            </article>
+            <!-- Video Resource Card -->
+            <article
+                class="card-brutal bg-surface shadow-[6px_6px_0px_#14213D] flex flex-col h-full overflow-hidden group cursor-pointer">
+                <div class="h-48 w-full border-b-2 border-slate relative overflow-hidden">
+                    <img alt="Person working on a laptop with charts visible, warm ambient lighting"
+                        class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500 mix-blend-multiply"
+                        data-alt="Person working on a laptop with charts visible, warm ambient lighting"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeelU2kQpVgXdHUCKj1D012iBLtEFLpx3gMe7BSBodxVdbt9momJA9TgqA7QG6SuUpCEZ-S0T_wJ2EezkJLHu40Wez-FKXxCz7CL32fRaQdbuUr_GsXBOJC-qRmbnPQ5jkRyhHKZstAOMlXMI6FiW4byw0TQF2K22iP7JoMSb1-uzW-H9jUTLMZ2d5FtjiAKNeAgRdzS0Jq_vcR5kuHMKBsHeZ8XUaJ0Ia0TIhzJiaj0Ep1KnnfojIbvXSq7BQmCCqLLp9WqQ1O9k" />
+                    <div class="absolute inset-0 bg-slate/30 flex items-center justify-center">
+                        <div
+                            class="w-12 h-12 bg-primary text-surface rounded-full flex items-center justify-center border-2 border-slate shadow-[4px_4px_0px_#14213D] group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-5 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-3">
+                        <span
+                            class="text-xs font-display font-bold text-slate bg-accent uppercase tracking-wide border-2 border-slate px-2 py-0.5 shadow-[2px_2px_0px_#14213D]">Strategy
+                            Video</span>
+                        <span class="text-xs text-muted font-bold uppercase">12 Mins</span>
+                    </div>
+                    <h2
+                        class="font-display font-extrabold text-xl text-slate mb-2 group-hover:text-primary transition-colors leading-tight">
+                        How to approach CSAT in 2024?</h2>
+                    <p class="text-text text-sm mb-4 flex-1">Expert faculty breaks down the changing trends in the CSAT
+                        paper and provides a foolproof strategy for non-maths background students.</p>
+                </div>
+            </article>
+        </div>
+        <!-- Pagination / Load More -->
+        <div class="mt-16 flex justify-center">
+            <button
+                class="btn-brutal bg-surface text-slate font-display font-bold uppercase tracking-wide px-8 h-12 border-2 border-slate flex items-center gap-2">
+                <span class="material-symbols-outlined">refresh</span>
+                Load More Resources
+            </button>
+        </div>
+        <!-- Sticky FAB for Mobile (Optional, keeping as per home logic but contextualized if needed. Hidden on large screens) -->
+        <div class="fixed bottom-6 right-6 lg:hidden z-40">
+            <a class="w-14 h-14 bg-primary rounded-full flex items-center justify-center border-2 border-slate shadow-[4px_4px_0px_#14213D] text-surface"
+                href="free_counselling.html">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+            </a>
+        </div>
+    </main>
+    <!-- Email Capture Modal (Targeted via ID) -->
+    <div class="fixed inset-0 z-[100] bg-slate/80 backdrop-blur-sm items-center justify-center p-4" id="email-modal">
+        <!-- Close overlay (clicking outside) -->
+        <a class="absolute inset-0 cursor-default" href="#"></a>
+        <!-- Modal Content -->
+        <div
+            class="card-brutal bg-surface w-full max-w-md shadow-[8px_8px_0px_#F26419] relative z-10 flex flex-col animate-[fadeIn_0.2s_ease-out]">
+            <!-- Close Button -->
+            <a class="absolute top-4 right-4 text-slate hover:text-primary transition-colors" href="#">
+                <span class="material-symbols-outlined">close</span>
+            </a>
+            <div class="p-8 border-b-2 border-slate bg-background-light text-center">
+                <div
+                    class="w-16 h-16 bg-primary text-surface rounded-full flex items-center justify-center border-2 border-slate shadow-[4px_4px_0px_#14213D] mx-auto mb-4">
+                    <span class="material-symbols-outlined"
+                        style="font-size: 32px; font-variation-settings: 'FILL' 1;">lock_open</span>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl text-slate uppercase leading-tight mb-2">Unlock Premium
+                    Resources</h3>
+                <p class="text-text text-sm">Enter your email to instantly download this file and get weekly UPSC
+                    insights.</p>
+            </div>
+            <form class="p-8 flex flex-col gap-6" onsubmit="event.preventDefault(); window.location.href='#';">
+                <div class="flex flex-col gap-2 relative">
+                    <label class="font-display font-bold text-xs uppercase tracking-wide text-slate" for="email">Email
+                        Address</label>
+                    <input autofocus=""
+                        class="h-12 px-4 border-2 border-slate bg-surface focus:outline-none focus:border-primary focus:ring-0 text-slate font-body shadow-[2px_2px_0px_#14213D] transition-colors"
+                        id="email" placeholder="aspirant@example.com" required="" type="email" />
+                </div>
+                <button
+                    class="btn-brutal bg-primary text-surface font-display font-bold uppercase tracking-wide h-12 border-2 border-slate flex items-center justify-center gap-2 mt-2 w-full"
+                    type="submit">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">send</span>
+                    Send to Email
+                </button>
+                <p class="text-center text-xs text-muted">By downloading, you agree to our Terms &amp; Privacy Policy.
+                </p>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Ravindra IAS - Course Detail</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=Epilogue:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#F26419",
+                        "background-light": "#F4F6F8",
+                        "surface": "#FFFFFF",
+                        "slate": "#14213D",
+                        "text-main": "#22223B",
+                        "muted": "#8D99AE",
+                        "accent": "#F6AE2D",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Epilogue", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "4px",
+                        "none": "0",
+                        "sm": "4px",
+                        "md": "4px",
+                        "lg": "4px",
+                        "xl": "4px",
+                        "2xl": "4px",
+                        "3xl": "4px",
+                        "full": "9999px",
+                    },
+                    boxShadow: {
+                        "hard": "6px 6px 0px #14213D",
+                        "hard-hover": "4px 4px 0px #14213D",
+                        "hard-sm": "4px 4px 0px #14213D",
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+            background-color: #F4F6F8;
+            color: #22223B;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        .btn-brutal {
+            transition: all 0.1s ease-in-out;
+            box-shadow: 6px 6px 0px #14213D;
+        }
+
+        .btn-brutal:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0px #14213D;
+        }
+
+        .card-brutal {
+            border: 2px solid #14213D;
+            box-shadow: 6px 6px 0px #14213D;
+            background-color: #FFFFFF;
+        }
+
+        .tab-active {
+            border-bottom: 4px solid #F26419;
+            color: #14213D;
+            font-weight: 700;
+        }
+
+        .tab-inactive {
+            color: #8D99AE;
+            border-bottom: 4px solid transparent;
+        }
+
+        .accordion-header {
+            border: 2px solid #14213D;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light antialiased selection:bg-primary selection:text-white">
+    <!-- Shared TopNavBar -->
+    <div class="relative flex h-auto w-full flex-col bg-white group/design-root overflow-x-hidden border-b-2 border-slate"
+        style='font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;'>
+        <div class="layout-container flex h-full grow flex-col">
+            <div class="px-8 md:px-12 lg:px-40 flex flex-1 justify-center py-5">
+                <div class="layout-content-container flex flex-col w-full max-w-[1200px] flex-1">
+                    <header
+                        class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f5f2f0] px-0 py-3">
+                        <div class="flex items-center gap-4 text-[#181311]">
+                            <div class="size-6 text-primary">
+                                <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                    <g clip-path="url(#clip0_6_330)">
+                                        <path clip-rule="evenodd"
+                                            d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z"
+                                            fill="currentColor" fill-rule="evenodd"></path>
+                                    </g>
+                                    <defs>
+                                        <clippath id="clip0_6_330">
+                                            <rect fill="white" height="48" width="48"></rect>
+                                        </clippath>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <h2
+                                class="text-slate text-xl font-extrabold leading-tight tracking-[-0.015em] font-display uppercase">
+                                Ravindra IAS</h2>
+                        </div>
+                        <div class="hidden lg:flex flex-1 justify-end gap-8">
+                            <div class="flex items-center gap-9">
+                                <a class="text-text-main text-sm font-bold leading-normal hover:text-primary transition-colors uppercase tracking-wider"
+                                    href="index.html">Home</a>
+                                <a class="text-primary text-sm font-bold leading-normal border-b-2 border-primary uppercase tracking-wider"
+                                    href="course_explorer.html">Courses</a>
+                                <a class="text-text-main text-sm font-bold leading-normal hover:text-primary transition-colors uppercase tracking-wider"
+                                    href="study_resources.html">Resources</a>
+                                <a class="text-text-main text-sm font-bold leading-normal hover:text-primary transition-colors uppercase tracking-wider"
+                                    href="free_counselling.html">Free Counselling</a>
+                            </div>
+                            <div class="flex gap-4">
+                                <a
+                                    class="btn-brutal flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-sm h-11 px-6 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] uppercase font-display border-2 border-slate"
+                                    href="free_counselling.html">
+                                    <span class="truncate">Enrol Now</span>
+                                </a>
+                                <button
+                                    class="btn-brutal flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-sm h-11 px-6 bg-surface text-slate text-sm font-bold leading-normal tracking-[0.015em] uppercase font-display border-2 border-slate">
+                                    <span class="truncate">Login</span>
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Main Content -->
+    <main class="w-full max-w-[1200px] mx-auto px-4 md:px-8 lg:px-12 py-8 md:py-12">
+        <!-- Breadcrumb & High-level title -->
+        <div class="mb-8">
+            <div class="flex items-center gap-2 text-sm text-muted font-medium mb-4 uppercase tracking-wider">
+                <a class="hover:text-primary transition-colors" href="course_explorer.html">Courses</a>
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                <a class="hover:text-primary transition-colors" href="course_explorer.html">Foundation</a>
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                <span class="text-slate font-bold">UPSC 2025</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 mb-2">
+                <span
+                    class="bg-accent text-slate text-xs font-bold px-3 py-1 rounded-sm uppercase tracking-wider border-2 border-slate">Foundation
+                    Batch</span>
+                <span
+                    class="bg-surface text-slate text-xs font-bold px-3 py-1 rounded-sm uppercase tracking-wider border-2 border-slate flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">videocam</span> Live &amp; Recorded
+                </span>
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate font-display leading-tight">UPSC
+                Foundation Batch 2025</h1>
+            <p class="text-lg text-text-main mt-4 max-w-3xl leading-relaxed">Comprehensive coverage for Prelims &amp;
+                Mains with dedicated mentorship, answer writing practice, and complete study material.</p>
+        </div>
+        <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 relative items-start">
+            <!-- Left Column: Content (70%) -->
+            <div class="w-full lg:w-[70%] flex flex-col gap-10">
+                <!-- Video Banner -->
+                <div
+                    class="w-full aspect-video bg-slate rounded-sm border-2 border-slate shadow-hard relative overflow-hidden group cursor-pointer">
+                    <!-- Placeholder for video thumbnail -->
+                    <div class="absolute inset-0 bg-slate opacity-40 mix-blend-multiply"></div>
+                    <img alt="demo class classroom lecture high quality professional lighting"
+                        class="w-full h-full object-cover mix-blend-luminosity"
+                        data-alt="professor teaching in a modern classroom with a digital board, high quality professional lighting, focused atmosphere"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDhyZdlKktfuv9IxtsUgLeDl8dBpkT7bK9ZYnPNNsLa3_31455llYrhqjjBAkeJEltB50xXtFJZ0RSmg_CKyXJTvxlBdAZ4wSRee3bDRfqf-1Mbz-ccwE8d14kd8kyYbx3KrUe-47kcJD_kl-ikOLZpRwh6GXKro7uJsac-LZHxFiD2kiPt0WcIYGE7DQsz6PHAOGkhTuw-4Cp4y5HbEGqSeTdKQrNypUuxOW8ICysKPuHPcX3b8utrSJYCy2TSqi3OONbRRVf7Gk" />
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div
+                            class="w-20 h-20 bg-primary rounded-full flex items-center justify-center border-4 border-slate shadow-hard transition-transform group-hover:scale-110">
+                            <span class="material-symbols-outlined text-white text-4xl ml-1"
+                                data-icon="play_arrow">play_arrow</span>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute bottom-4 left-4 bg-slate text-white px-3 py-1 text-sm font-bold font-display uppercase tracking-wider border-2 border-slate">
+                        Watch Demo Class
+                    </div>
+                </div>
+                <!-- Sticky Tabs -->
+                <div class="sticky top-0 z-10 bg-background-light pt-4 pb-0 border-b-2 border-slate/20">
+                    <div class="flex overflow-x-auto hide-scrollbar gap-8 font-display text-lg">
+                        <a class="pb-3 px-2 tab-active whitespace-nowrap" href="#overview">Overview</a>
+                        <a class="pb-3 px-2 tab-inactive hover:text-slate transition-colors whitespace-nowrap"
+                            href="#syllabus">Syllabus</a>
+                        <a class="pb-3 px-2 tab-inactive hover:text-slate transition-colors whitespace-nowrap"
+                            href="#faculty">Faculty</a>
+                        <a class="pb-3 px-2 tab-inactive hover:text-slate transition-colors whitespace-nowrap"
+                            href="#faqs">FAQs</a>
+                    </div>
+                </div>
+                <!-- Section: Overview -->
+                <section class="scroll-mt-24" id="overview">
+                    <h2 class="text-3xl font-extrabold font-display text-slate mb-6">Course Overview</h2>
+                    <div class="prose prose-lg text-text-main max-w-none">
+                        <p class="mb-4">The UPSC Foundation Batch 2025 is meticulously designed for beginners aiming to
+                            crack the Civil Services Examination in their first attempt. This course provides a solid
+                            grounding in core subjects, moving progressively to advanced concepts required for both
+                            Prelims and Mains.</p>
+                        <p>Our unique pedagogy integrates daily current affairs, answer writing from day one, and
+                            personalized mentorship to keep you on track throughout the grueling preparation journey.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+                        <div class="card-brutal p-5 flex gap-4 items-start">
+                            <div class="bg-primary/10 text-primary p-2 rounded-sm border-2 border-primary">
+                                <span class="material-symbols-outlined" data-icon="schedule">schedule</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate font-display text-lg">1200+ Hours of Classes</h4>
+                                <p class="text-sm text-text-main mt-1">Live interactive sessions with recorded backups.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="card-brutal p-5 flex gap-4 items-start">
+                            <div class="bg-primary/10 text-primary p-2 rounded-sm border-2 border-primary">
+                                <span class="material-symbols-outlined" data-icon="edit_document">edit_document</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate font-display text-lg">Daily Answer Writing</h4>
+                                <p class="text-sm text-text-main mt-1">Evaluated by experts within 48 hours.</p>
+                            </div>
+                        </div>
+                        <div class="card-brutal p-5 flex gap-4 items-start">
+                            <div class="bg-primary/10 text-primary p-2 rounded-sm border-2 border-primary">
+                                <span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate font-display text-lg">Comprehensive Material</h4>
+                                <p class="text-sm text-text-main mt-1">Printed booklets delivered to your doorstep.</p>
+                            </div>
+                        </div>
+                        <div class="card-brutal p-5 flex gap-4 items-start">
+                            <div class="bg-primary/10 text-primary p-2 rounded-sm border-2 border-primary">
+                                <span class="material-symbols-outlined" data-icon="groups">groups</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate font-display text-lg">1:1 Mentorship</h4>
+                                <p class="text-sm text-text-main mt-1">Bi-weekly zoom sessions with selected candidates.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Section: Syllabus -->
+                <section class="scroll-mt-24" id="syllabus">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-extrabold font-display text-slate">Curriculum</h2>
+                        <button
+                            class="text-primary font-bold text-sm uppercase tracking-wider flex items-center gap-1 hover:underline">
+                            <span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+                            Download PDF
+                        </button>
+                    </div>
+                    <div class="flex flex-col gap-4">
+                        <!-- Accordion Item 1 (Open) -->
+                        <div class="bg-surface border-2 border-slate shadow-hard-sm">
+                            <div
+                                class="p-5 flex justify-between items-center cursor-pointer bg-background-light border-b-2 border-slate">
+                                <div class="flex items-center gap-4">
+                                    <span
+                                        class="bg-slate text-white w-8 h-8 flex items-center justify-center font-display font-bold text-sm rounded-sm">01</span>
+                                    <h3 class="font-bold font-display text-lg text-slate">Indian Polity &amp; Governance
+                                    </h3>
+                                </div>
+                                <span class="material-symbols-outlined text-slate"
+                                    data-icon="expand_less">expand_less</span>
+                            </div>
+                            <div class="p-5 flex flex-col gap-3">
+                                <div
+                                    class="flex items-center justify-between p-3 border border-slate/20 rounded-sm hover:bg-background-light transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <span class="material-symbols-outlined text-primary"
+                                            data-icon="play_circle">play_circle</span>
+                                        <span class="text-text-main font-medium">Historical Underpinnings &amp; Making
+                                            of the Constitution</span>
+                                    </div>
+                                    <span class="text-sm text-muted">2.5 hrs</span>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between p-3 border border-slate/20 rounded-sm hover:bg-background-light transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <span class="material-symbols-outlined text-primary"
+                                            data-icon="play_circle">play_circle</span>
+                                        <span class="text-text-main font-medium">Fundamental Rights, DPSP &amp;
+                                            Fundamental Duties</span>
+                                    </div>
+                                    <span class="text-sm text-muted">3 hrs</span>
+                                </div>
+                                <div
+                                    class="flex items-center justify-between p-3 border border-slate/20 rounded-sm bg-primary/5 border-primary/30">
+                                    <div class="flex items-center gap-3">
+                                        <span class="material-symbols-outlined text-primary"
+                                            data-icon="picture_as_pdf">picture_as_pdf</span>
+                                        <span class="text-slate font-bold">Class Notes: Part 1 (PDF)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Accordion Item 2 (Closed) -->
+                        <div
+                            class="bg-surface border-2 border-slate shadow-hard-sm hover:shadow-hard transition-shadow cursor-pointer">
+                            <div class="p-5 flex justify-between items-center">
+                                <div class="flex items-center gap-4">
+                                    <span
+                                        class="bg-background-light border-2 border-slate text-slate w-8 h-8 flex items-center justify-center font-display font-bold text-sm rounded-sm">02</span>
+                                    <h3 class="font-bold font-display text-lg text-slate">History &amp; Art and Culture
+                                    </h3>
+                                </div>
+                                <span class="material-symbols-outlined text-slate"
+                                    data-icon="expand_more">expand_more</span>
+                            </div>
+                        </div>
+                        <!-- Accordion Item 3 (Closed) -->
+                        <div
+                            class="bg-surface border-2 border-slate shadow-hard-sm hover:shadow-hard transition-shadow cursor-pointer">
+                            <div class="p-5 flex justify-between items-center">
+                                <div class="flex items-center gap-4">
+                                    <span
+                                        class="bg-background-light border-2 border-slate text-slate w-8 h-8 flex items-center justify-center font-display font-bold text-sm rounded-sm">03</span>
+                                    <h3 class="font-bold font-display text-lg text-slate">Geography &amp; Environment
+                                    </h3>
+                                </div>
+                                <span class="material-symbols-outlined text-slate"
+                                    data-icon="expand_more">expand_more</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Section: Faculty -->
+                <section class="scroll-mt-24" id="faculty">
+                    <h2 class="text-3xl font-extrabold font-display text-slate mb-6">Learn from the Best</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Faculty Card -->
+                        <div class="card-brutal p-6 flex flex-col items-center text-center">
+                            <div
+                                class="w-24 h-24 rounded-full border-4 border-slate overflow-hidden mb-4 shadow-hard-sm">
+                                <img alt="Male professor in suit" class="w-full h-full object-cover"
+                                    data-alt="professional headshot of an indian male professor in a sharp suit, confident expression, neutral background"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxslB02M-DpajstEvVhi_i7qU3zpi5_aEyqVNBvcm-fXA8OZsT7Uf2yu7RZKl85KwKtph4mnA0nP6IJZ8xtjuyGt2kkxl3IoQpMMYDiKFFzynZCM5ZWtgblwxe7GCW8J8AKsLehT7hZjWVcwYSiCAduSUeK6NUSNIrdeYy2EvgZAm48oLTFxygst1QpnbuOZJ2dcGVKwEAjW9ZGx76hJFuyy7nW7O9aXTalOiEzMhWpkPNHTfojJ-q2-ZzRskTKhxkCTr91MCZXhU" />
+                            </div>
+                            <h3 class="font-display font-extrabold text-xl text-slate">Dr. Rakesh Verma</h3>
+                            <p class="text-primary font-bold text-sm uppercase tracking-wider mb-2">Polity &amp;
+                                Governance</p>
+                            <div
+                                class="flex items-center gap-1 text-sm text-text-main mb-4 bg-background-light px-3 py-1 border border-slate rounded-sm">
+                                <span class="material-symbols-outlined text-[16px]" data-icon="star">star</span>
+                                <span class="font-bold">4.9</span> (15+ Years Exp.)
+                            </div>
+                            <p class="text-sm text-text-main line-clamp-3">Ex-IAS officer with immense experience in
+                                teaching Polity. Known for his practical approach linking current affairs with static
+                                syllabus.</p>
+                        </div>
+                        <!-- Faculty Card -->
+                        <div class="card-brutal p-6 flex flex-col items-center text-center">
+                            <div
+                                class="w-24 h-24 rounded-full border-4 border-slate overflow-hidden mb-4 shadow-hard-sm">
+                                <img alt="Female professor" class="w-full h-full object-cover"
+                                    data-alt="professional headshot of an indian female professor smiling warmly, smart casual attire, well-lit background"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUR04qCPfgMo84IPaB-4QKN5yxkhXDnIyhOdTluEP5hyzQ-ZszLm7V2EtcEQ5axl4Fb8m0zuFnF_IOjdxBAt3snlFOOMFtWzB_Lffu2cFDU1qbPeLqnArmdrAaiTGQtRjkE2Q3pZiwN_DjCMloOYl0D8RTv2a91YZmKjwLiFGeaahh9Af346Js3yY3nPm0xh9NERiSxXWoO4o_uUdE75hNWTw94sz_-dgLzxFV7QV_vt92P813j8l-T01MT_0PdjgUgHHSoQot-2I" />
+                            </div>
+                            <h3 class="font-display font-extrabold text-xl text-slate">Anjali Sharma</h3>
+                            <p class="text-primary font-bold text-sm uppercase tracking-wider mb-2">History &amp;
+                                Culture</p>
+                            <div
+                                class="flex items-center gap-1 text-sm text-text-main mb-4 bg-background-light px-3 py-1 border border-slate rounded-sm">
+                                <span class="material-symbols-outlined text-[16px]" data-icon="star">star</span>
+                                <span class="font-bold">4.8</span> (10+ Years Exp.)
+                            </div>
+                            <p class="text-sm text-text-main line-clamp-3">Author of best-selling history books for
+                                UPSC. Her storytelling method makes ancient and medieval history easy to remember.</p>
+                        </div>
+                    </div>
+                </section>
+                <!-- Section: FAQs -->
+                <section class="scroll-mt-24 mb-12" id="faqs">
+                    <h2 class="text-3xl font-extrabold font-display text-slate mb-6">Frequently Asked Questions</h2>
+                    <div class="flex flex-col gap-4">
+                        <div
+                            class="bg-surface border-2 border-slate p-5 cursor-pointer hover:bg-background-light transition-colors flex justify-between items-center shadow-hard-sm">
+                            <h4 class="font-bold text-slate font-display text-lg">Can I watch the classes offline?</h4>
+                            <span class="material-symbols-outlined text-slate" data-icon="add">add</span>
+                        </div>
+                        <div
+                            class="bg-surface border-2 border-slate p-5 cursor-pointer hover:bg-background-light transition-colors flex justify-between items-center shadow-hard-sm">
+                            <h4 class="font-bold text-slate font-display text-lg">Are the study materials delivered to
+                                my home?</h4>
+                            <span class="material-symbols-outlined text-slate" data-icon="add">add</span>
+                        </div>
+                        <div class="bg-surface border-2 border-slate p-5 flex flex-col gap-4 shadow-hard-sm">
+                            <div class="flex justify-between items-center cursor-pointer">
+                                <h4 class="font-bold text-slate font-display text-lg">What is the validity of the
+                                    course?</h4>
+                                <span class="material-symbols-outlined text-slate" data-icon="remove">remove</span>
+                            </div>
+                            <p class="text-text-main">The course validity is till the UPSC Mains 2026 examination. You
+                                can access all recorded lectures, notes, and test series until that date.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <!-- Right Column: Sticky Enrolment Card (30%) -->
+            <div class="w-full lg:w-[30%] lg:sticky lg:top-24">
+                <div class="card-brutal p-6 flex flex-col gap-6 relative">
+                    <!-- Ribbon -->
+                    <div
+                        class="absolute -top-4 -right-4 bg-accent text-slate font-bold font-display px-4 py-1 border-2 border-slate transform rotate-3 shadow-[2px_2px_0px_#14213D] uppercase text-sm z-10">
+                        Filling Fast!
+                    </div>
+                    <div>
+                        <p class="text-muted text-sm uppercase tracking-wider font-bold mb-1">Batch Starts</p>
+                        <p class="text-slate font-display font-extrabold text-xl">15th October, 2023</p>
+                    </div>
+                    <div class="border-t-2 border-dashed border-slate/20 pt-4">
+                        <div class="flex items-end gap-3 mb-1">
+                            <h2 class="text-4xl font-extrabold font-display text-slate">₹45,000</h2>
+                            <span class="text-muted line-through text-lg font-bold">₹75,000</span>
+                        </div>
+                        <p
+                            class="text-sm text-text-main font-medium bg-primary/10 text-primary px-2 py-1 inline-block border border-primary rounded-sm mt-2">
+                            Save 40% Limited Time Offer</p>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <button
+                            class="btn-brutal w-full bg-primary text-white font-display font-bold text-lg uppercase tracking-wider py-4 border-2 border-slate flex items-center justify-center gap-2">
+                            Buy Now <span class="material-symbols-outlined"
+                                data-icon="arrow_forward">arrow_forward</span>
+                        </button>
+                        <button
+                            class="w-full bg-background-light text-slate font-display font-bold text-sm uppercase tracking-wider py-3 border-2 border-slate hover:bg-slate hover:text-white transition-colors">
+                            View EMI Options
+                        </button>
+                    </div>
+                    <div class="border-t-2 border-slate/10 pt-4 flex flex-col gap-3 text-sm text-text-main">
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-[20px]"
+                                data-icon="check_circle">check_circle</span>
+                            <span>Full Syllabus Coverage</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-[20px]"
+                                data-icon="check_circle">check_circle</span>
+                            <span>Prelims &amp; Mains Test Series</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-[20px]"
+                                data-icon="check_circle">check_circle</span>
+                            <span>Printed Books Delivered</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary text-[20px]"
+                                data-icon="check_circle">check_circle</span>
+                            <span>Valid till Mains 2026</span>
+                        </div>
+                    </div>
+                    <div class="mt-2 bg-slate p-4 text-center rounded-sm text-white">
+                        <p class="font-bold text-sm mb-1 uppercase tracking-wider text-accent">Need Help?</p>
+                        <a class="font-display font-bold hover:text-primary transition-colors" href="#">Call
+                            1800-123-4567</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
